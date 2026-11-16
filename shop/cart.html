@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>장바구니 | 칸칸문구</title>
+<meta name="description" content="칸칸문구 장바구니입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="notice on-ink">
+  <div class="wrap">
+    <p>5만원 이상 주문하면 무료배송, 오후 2시 전 결제는 오늘 출고합니다</p>
+    <ul class="notice-sub">
+      <li><button type="button" data-info="ship">배송 안내</button></li>
+      <li><button type="button" data-info="return">교환과 반품</button></li>
+      <li><button type="button" data-info="store">성수 매장 안내</button></li>
+    </ul>
+  </div>
+</div>
+<header class="head">
+  <div class="wrap head-row">
+    <a class="logo" href="index.html" aria-label="칸칸문구 홈">
+      <span class="logo-cell" aria-hidden="true">칸</span><span class="logo-cell" aria-hidden="true">칸</span><span class="logo-word" aria-hidden="true">문구</span>
+    </a>
+    <nav class="nav-scroll" aria-label="상품 종류">
+      <ul class="nav">
+        <li><a href="list.html?cat=note">노트</a></li>
+        <li><a href="list.html?cat=planner">플래너</a></li>
+        <li><a href="list.html?cat=pen">필기구</a></li>
+        <li><a href="list.html?cat=desk">책상 소품</a></li>
+        <li><a href="list.html">전체 상품</a></li>
+        <li><a href="index.html#story">브랜드 이야기</a></li>
+      </ul>
+    </nav>
+    <div class="head-tools">
+      <a class="tool" href="list.html?find=1" aria-label="상품 검색">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <span class="tool-label">검색</span>
+      </a>
+      <a class="tool" href="cart.html" data-cart-link aria-label="장바구니">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="tool-label">장바구니</span>
+        <span class="cart-count" data-cart-count aria-hidden="true">4</span>
+      </a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="cart-head">
+      <h1 class="list-title" id="cart-title">장바구니</h1>
+      <ol class="steps" aria-label="주문 단계" id="steps">
+        <li aria-current="step"><b>1</b>장바구니</li>
+        <li><b>2</b>주문서 작성</li>
+        <li><b>3</b>주문 완료</li>
+      </ol>
+    </div>
+
+    <div class="cart" id="cart">
+      <div>
+        <div id="step-cart">
+          <section class="free" aria-label="무료배송까지 남은 금액">
+            <p class="free-msg" id="free-msg" aria-live="polite"></p>
+            <div class="measure" role="progressbar" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0" id="measure" aria-label="무료배송 기준 5만원까지 담은 금액">
+              <div class="measure-fill" id="measure-fill"></div>
+              <div class="measure-ticks is-long"></div>
+              <div class="measure-ticks"></div>
+            </div>
+            <div class="measure-scale" aria-hidden="true"><span>0</span><span>1만</span><span>2만</span><span>3만</span><span>4만</span><span>5만원</span></div>
+          </section>
+
+          <div class="cart-bar" id="cart-bar">
+            <label class="check"><input type="checkbox" id="check-all" checked> <span id="check-all-text">전체 선택</span></label>
+            <button class="text-btn" type="button" id="remove-picked">선택한 상품 빼기</button>
+          </div>
+          <ul id="lines" aria-label="담은 상품"></ul>
+
+          <section class="addon" aria-labelledby="addon-title">
+            <h2 id="addon-title">함께 담기 좋은 작은 문구</h2>
+            <p id="addon-note">5천원 아래 소품입니다. 담으면 위쪽 자가 바로 늘어납니다.</p>
+            <ul class="addon-list" id="addon"></ul>
+          </section>
+        </div>
+
+        <form id="step-form" class="order" novalidate hidden>
+          <section aria-labelledby="of-items">
+            <h2 id="of-items">주문 상품</h2>
+            <ul class="order-items" id="order-items"></ul>
+          </section>
+          <section aria-labelledby="of-to">
+            <h2 id="of-to">받는 분</h2>
+            <div class="field"><label for="o-name">이름</label><input id="o-name" type="text" autocomplete="name" aria-describedby="e-name"><p class="field-err" id="e-name" hidden>받는 분 이름을 적어 주세요.</p></div>
+            <div class="field"><label for="o-tel">연락처</label><input id="o-tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-tel"><p class="field-err" id="e-tel" hidden>택배 기사님이 연락할 번호를 숫자로 적어 주세요.</p></div>
+            <div class="field"><label for="o-addr">주소</label><input id="o-addr" type="text" autocomplete="street-address" aria-describedby="e-addr"><p class="field-err" id="e-addr" hidden>동, 호수까지 주소를 적어 주세요.</p></div>
+            <div class="field"><label for="o-memo">배송 메모</label>
+              <select id="o-memo">
+                <option>남기지 않음</option>
+                <option>문 앞에 놓아 주세요</option>
+                <option>경비실에 맡겨 주세요</option>
+                <option>배송 전에 연락 주세요</option>
+              </select>
+            </div>
+            <div class="field" id="card-field" hidden><label for="o-card">선물 카드에 적을 말</label><input id="o-card" type="text" maxlength="40"><p class="field-tip">마흔 자까지 손글씨로 옮겨 적습니다.</p></div>
+          </section>
+          <section aria-labelledby="of-pay">
+            <h2 id="of-pay">결제 수단</h2>
+            <div class="pays" role="radiogroup" aria-labelledby="of-pay">
+              <label class="pay"><input type="radio" name="pay" value="신용카드" checked><span>신용카드</span></label>
+              <label class="pay"><input type="radio" name="pay" value="계좌이체"><span>계좌이체</span></label>
+              <label class="pay"><input type="radio" name="pay" value="간편결제"><span>간편결제</span></label>
+            </div>
+            <label class="check agree"><input type="checkbox" id="o-agree" aria-describedby="e-agree"> <span>주문할 상품과 금액을 확인했고 결제에 동의합니다</span></label>
+            <p class="field-err" id="e-agree" hidden>결제에 동의해야 주문할 수 있습니다.</p>
+          </section>
+          <button class="text-btn" type="button" id="back-cart">장바구니로 돌아가기</button>
+        </form>
+      </div>
+
+      <aside class="summary" aria-labelledby="sum-title">
+        <h2 id="sum-title">결제 예정 금액</h2>
+        <dl>
+          <div><dt>상품 금액</dt><dd id="s-list">0원</dd></div>
+          <div><dt>상품 할인</dt><dd id="s-off">0원</dd></div>
+          <div id="s-bundle-row"><dt>노트 묶음 할인<small>노트 3권부터 10%</small></dt><dd id="s-bundle">0원</dd></div>
+          <div id="s-gift-row" hidden><dt>선물 포장</dt><dd>1,000원</dd></div>
+          <div><dt>배송비</dt><dd id="s-ship">3,000원</dd></div>
+        </dl>
+        <label class="gift check"><input type="checkbox" id="gift"> <span>선물 포장 추가, 1,000원<span>크라프트 상자, 종이 끈, 손글씨 카드</span></span></label>
+        <p class="summary-total">합계 <strong id="s-total">0원</strong></p>
+        <p class="summary-point" id="s-point"></p>
+        <button class="btn btn-solid" type="button" id="order">주문하기</button>
+        <ul class="summary-notes">
+          <li>오후 2시 전에 결제하면 오늘 출고합니다.</li>
+          <li>예약 상품이 함께 있으면 12월 7일에 한꺼번에 보냅니다.</li>
+          <li>쿠폰과 적립금은 결제 화면에서 쓸 수 있습니다.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="done" id="step-done" aria-labelledby="done-title" hidden tabindex="-1"></section>
+  </div>
+</main>
+<footer class="foot on-ink">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="index.html" aria-label="칸칸문구 홈">
+          <span class="logo-cell" aria-hidden="true">칸</span><span class="logo-cell" aria-hidden="true">칸</span><span class="logo-word" aria-hidden="true">문구</span>
+        </a>
+        <p class="foot-say">칸이 있어야<br>채우고 싶어집니다</p>
+      </div>
+      <nav aria-label="쇼핑">
+        <h3>쇼핑</h3>
+        <ul class="foot-links">
+          <li><a href="list.html">전체 상품</a></li>
+          <li><a href="list.html?cat=note">노트</a></li>
+          <li><a href="list.html?cat=planner">플래너</a></li>
+          <li><a href="list.html?cat=pen">필기구</a></li>
+          <li><a href="list.html?cat=desk">책상 소품</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="고객 안내">
+        <h3>고객 안내</h3>
+        <ul class="foot-links">
+          <li><button type="button" data-info="ship">배송 안내</button></li>
+          <li><button type="button" data-info="return">교환과 반품</button></li>
+          <li><button type="button" data-info="faq">자주 묻는 질문</button></li>
+        </ul>
+      </nav>
+      <nav aria-label="브랜드">
+        <h3>브랜드</h3>
+        <ul class="foot-links">
+          <li><a href="index.html#story">브랜드 이야기</a></li>
+          <li><button type="button" data-info="paper">종이와 제본</button></li>
+          <li><button type="button" data-info="store">성수 매장</button></li>
+        </ul>
+      </nav>
+    </div>
+    <ul class="foot-biz">
+      <li><b>상호</b>칸칸문구</li>
+      <li><b>대표</b>한서윤</li>
+      <li><b>사업장</b>서울 성동구 성수동</li>
+      <li><b>고객 안내</b>평일 오전 10시부터 오후 5시</li>
+      <li><b>성수 매장</b>화요일부터 일요일, 오전 11시부터 오후 8시</li>
+    </ul>
+    <p class="foot-copy">© 2019–2026 칸칸문구</p>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

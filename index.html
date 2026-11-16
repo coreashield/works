@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>굿딜픽 작업 모음</title>
+<meta name="description" content="홈페이지, 쇼핑몰, 업무 시스템, 앱, 광고 랜딩까지 굿딜픽이 직접 기획하고 만든 화면 모음입니다.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root { --bg: #F4F4F2; --paper: #FFFFFF; --ink: #16181A; --sub: #5B6166; --line: #D9DBD7; --mark: #16181A; --focus: #1F5FD1; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; font-size: 16px; line-height: 1.65; word-break: keep-all; }
+a { color: inherit; }
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 20px; }
+.top { padding: 28px 0; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); }
+.top strong { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.top span { color: var(--sub); font-size: 14px; }
+.intro { padding: 56px 0 40px; display: grid; gap: 20px; }
+.intro h1 { font-size: 34px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; max-width: 18em; }
+.intro p { color: var(--sub); max-width: 40em; font-size: 17px; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 28px; }
+.filter button { font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; cursor: pointer; }
+.filter button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.filter button span { font-weight: 400; margin-left: 6px; opacity: .7; }
+.works { display: grid; gap: 56px; padding-bottom: 96px; }
+.work { display: grid; gap: 20px; padding-top: 28px; border-top: 1px solid var(--line); }
+.work[hidden] { display: none; }
+.work__shots { display: grid; gap: 12px; }
+.shot { background: var(--paper); border: 1px solid var(--line); overflow: hidden; }
+.work__info { display: grid; gap: 12px; align-content: start; }
+.work__kind { font-size: 14px; font-weight: 700; color: var(--sub); }
+.work__title { font-size: 26px; line-height: 1.35; font-weight: 800; letter-spacing: -0.015em; }
+.work__desc { color: var(--sub); }
+.facts { display: grid; gap: 0; border-top: 1px solid var(--ink); margin-top: 4px; }
+.facts li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts b { font-weight: 600; color: var(--sub); }
+.open { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; margin-top: 8px; }
+.open:hover { background: #33383C; }
+.note { border-top: 1px solid var(--ink); padding: 28px 0 64px; color: var(--sub); font-size: 15px; display: grid; gap: 6px; max-width: 46em; }
+@media (min-width: 900px) {
+  .wrap { padding: 0 40px; }
+  .intro { padding: 88px 0 56px; }
+  .intro h1 { font-size: 48px; }
+  .work { grid-template-columns: 7fr 4fr; gap: 48px; padding-top: 40px; }
+  .work__shots { grid-template-columns: 1fr 1fr; }
+  .work__shots .shot:first-child { grid-column: 1 / -1; }
+  .work__info { position: sticky; top: 32px; }
+  .works { gap: 88px; }
+}
+@media (prefers-reduced-motion: no-preference) { .open, .filter button { transition: background-color .15s, color .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><strong>굿딜픽</strong><span>작업 모음, 2026년 11월</span></header>
+
+  <section class="intro">
+    <h1>업종이 다르면 화면도 달라야 합니다</h1>
+    <p>건축사무소와 수학학원이 같은 틀을 쓸 수는 없습니다. 아래 일곱 가지는 업종마다 실제 사이트를 조사한 뒤 직접 기획하고 만든 화면입니다. 그림이 아니라 열어서 눌러 볼 수 있는 사이트로 들어 있습니다.</p>
+  </section>
+
+  <div class="filter" role="group" aria-label="분야로 걸러 보기">
+    <button type="button" data-f="all" aria-pressed="true">전체<span>7</span></button>
+    <button type="button" data-f="site" aria-pressed="false">홈페이지<span>3</span></button>
+    <button type="button" data-f="shop" aria-pressed="false">쇼핑몰<span>1</span></button>
+    <button type="button" data-f="system" aria-pressed="false">업무 시스템<span>1</span></button>
+    <button type="button" data-f="app" aria-pressed="false">앱<span>1</span></button>
+    <button type="button" data-f="landing" aria-pressed="false">광고 랜딩<span>1</span></button>
+  </div>
+
+  <main class="works">
+    <article class="work" data-kind="site">
+      <div class="work__shots">
+        <div class="shot"><img src="thumbs/atelier-1.jpg" alt="건축사사무소 첫 화면. 흰 여백 왼쪽에 문장, 오른쪽에 흰 건물 사진" width="1440" height="880"></div>
+        <div class="shot"><img src="thumbs/atelier-2.jpg" alt="주택 1층 평면도와 실 이름 목록" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/atelier-m.jpg" alt="건축사사무소 사이트의 휴대폰 화면 세 장" width="1440" height="880" loading="lazy"></div>
+      </div>
+      <div class="work__info">
+        <p class="work__kind">홈페이지, 건축사사무소</p>
+        <h2 class="work__title">석연건축사사무소</h2>
+        <p class="work__desc">사진이 말하게 두고 글자는 작게 물러난 사이트입니다. 작업 15건을 연도순으로 정리하고, 상세에는 면적 표와 평면도를 넣었습니다.</p>
+        <ul class="facts">
+          <li><b>화면</b><span>메인, 작업 목록, 작업 상세, 사무소 소개</span></li>
+          <li><b>기능</b><span>용도별 필터, 사진과 목록 전환, 의뢰 문의 양식</span></li>
+          <li><b>대응</b><span>PC, 휴대폰</span></li>
+        </ul>
+        <a class="open" href="./atelier/index.html">사이트 열어 보기</a>
+      </div>
+    </article>
+
+    <article class="work" data-kind="site">
+      <div class="work__shots">
+        <div class="shot"><img src="thumbs/factory-1.jpg" alt="정밀 가공 제조사 첫 화면. 선삭 가공 사진과 도면 표제란 모양의 회사 요약" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/factory-2.jpg" alt="유압 어댑터의 반단면도와 측면도" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/factory-m.jpg" alt="제조사 사이트의 휴대폰 화면 세 장" width="1440" height="880" loading="lazy"></div>
+      </div>
+      <div class="work__info">
+        <p class="work__kind">홈페이지, 제조 기업</p>
+        <h2 class="work__title">도원정공</h2>
+        <p class="work__desc">구매 담당자가 찾는 것은 규격입니다. 제품 26종을 재질과 형번으로 찾는 표, 치수가 들어간 도면, 설비 목록을 앞에 세웠습니다.</p>
+        <ul class="facts">
+          <li><b>화면</b><span>메인, 제품 목록, 제품 상세, 설비·품질, 견적 문의</span></li>
+          <li><b>기능</b><span>재질·공급 형태 필터, 형번 검색, 도면 첨부 견적 양식</span></li>
+          <li><b>대응</b><span>PC, 휴대폰 (표는 카드로 바뀜)</span></li>
+        </ul>
+        <a class="open" href="./factory/index.html">사이트 열어 보기</a>
+      </div>
+    </article>
+
+    <article class="work" data-kind="shop">
+      <div class="work__shots">
+        <div class="shot"><img src="thumbs/shop-1.jpg" alt="문구 쇼핑몰 첫 화면. 노란 바탕에 파란 굵은 제목과 검은 플래너" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/shop-2.jpg" alt="노트 상품 상세. 사진, 표지 색과 내지 선택, 구매 버튼" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/shop-m.jpg" alt="문구 쇼핑몰의 휴대폰 화면 세 장" width="1440" height="880" loading="lazy"></div>
+      </div>
+      <div class="work__info">
+        <p class="work__kind">쇼핑몰, 문구 브랜드</p>
+        <h2 class="work__title">칸칸문구</h2>
+        <p class="work__desc">연필 노랑, 지우개 분홍, 잉크 파랑으로 만든 쇼핑몰입니다. 내지는 실제 줄 간격으로 그려서 고르게 했고, 장바구니는 수량을 바꾸면 합계가 따라 바뀝니다.</p>
+        <ul class="facts">
+          <li><b>화면</b><span>메인, 상품 목록, 상품 상세, 장바구니</span></li>
+          <li><b>기능</b><span>종류·조건 필터, 정렬, 옵션 선택, 묶음 할인과 무료배송 계산</span></li>
+          <li><b>대응</b><span>PC, 휴대폰 (하단 구매 막대)</span></li>
+        </ul>
+        <a class="open" href="./shop/index.html">사이트 열어 보기</a>
+      </div>
+    </article>
+
+    <article class="work" data-kind="system">
+      <div class="work__shots">
+        <div class="shot"><img src="thumbs/admin-1.jpg" alt="주문·재고 관리 대시보드. 오늘 출고 현황과 일별 출고 건수 차트" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/admin-2.jpg" alt="주문 목록 표. 세 건을 고르자 일괄 작업 줄이 나타난 모습" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/admin-m.jpg" alt="관리 화면의 휴대폰 화면 세 장" width="1440" height="880" loading="lazy"></div>
+      </div>
+      <div class="work__info">
+        <p class="work__kind">업무 시스템, 주문·재고 관리</p>
+        <h2 class="work__title">차곡</h2>
+        <p class="work__desc">도매 창고의 하루를 따라 만든 관리 화면입니다. 마감까지 남은 시간, 지연 주문, 안전재고 미달이 먼저 보이고, 주문 386건을 검색하고 묶어서 처리합니다.</p>
+        <ul class="facts">
+          <li><b>화면</b><span>대시보드, 주문 목록, 주문 상세, 재고, 출고 리포트</span></li>
+          <li><b>기능</b><span>검색·필터·정렬, 일괄 처리, 주문 등록, 재고 조정, 엑셀 내려받기</span></li>
+          <li><b>대응</b><span>PC, 휴대폰 (표는 카드로 바뀜)</span></li>
+        </ul>
+        <a class="open" href="./admin/index.html">화면 열어 보기</a>
+      </div>
+    </article>
+
+    <article class="work" data-kind="app">
+      <div class="work__shots">
+        <div class="shot"><img src="thumbs/app-1.jpg" alt="클라이밍장 앱 소개 화면. 휴대폰 두 대에 홈과 기록 화면" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/app-2.jpg" alt="수업 상세와 예약 시트 화면" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/app-m.jpg" alt="앱 화면 세 장. 홈, 예약 시트, 문제 기록" width="1440" height="880" loading="lazy"></div>
+      </div>
+      <div class="work__info">
+        <p class="work__kind">앱, 클라이밍장 예약</p>
+        <h2 class="work__title">턱 클라이밍</h2>
+        <p class="work__desc">짐에서 쓰는 홀드 색을 그대로 난이도 표시로 삼은 앱입니다. 수업 예약, 푼 문제 기록, 입장권을 하나로 묶었고, 예약하면 남은 자리와 이용권이 함께 바뀝니다.</p>
+        <ul class="facts">
+          <li><b>화면</b><span>홈, 수업 목록, 수업 상세, 기록, 이용권, 마이</span></li>
+          <li><b>기능</b><span>예약과 취소, 문제 기록, 주간 차트, 일일권 구매</span></li>
+          <li><b>대응</b><span>휴대폰 (iOS, Android 공통 디자인)</span></li>
+        </ul>
+        <a class="open" href="./app/index.html">작업 소개 열어 보기</a>
+      </div>
+    </article>
+
+    <article class="work" data-kind="landing">
+      <div class="work__shots">
+        <div class="shot"><img src="thumbs/landing-1.jpg" alt="수학학원 겨울 특강 랜딩 첫 화면. 형광펜을 칠한 큰 제목과 남은 자리 표시" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/landing-2.jpg" alt="답안지 모양의 수강 신청서" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/landing-m.jpg" alt="랜딩의 휴대폰 화면 세 장. 첫 화면, 시간표, 수강료" width="1440" height="880" loading="lazy"></div>
+      </div>
+      <div class="work__info">
+        <p class="work__kind">광고 랜딩, 수학학원 특강</p>
+        <h2 class="work__title">모눈수학학원 겨울 특강</h2>
+        <p class="work__desc">광고를 누르고 들어온 학부모가 휴대폰 첫 화면에서 기간, 가격, 남은 자리를 다 보게 했습니다. 신청서는 답안지처럼 칠해서 내고, 조기등록 마감은 초 단위로 줄어듭니다.</p>
+        <ul class="facts">
+          <li><b>화면</b><span>랜딩 한 장, 접수 완료 화면</span></li>
+          <li><b>기능</b><span>마감 카운트다운, 반별 시간표, 신청 양식 검증, 하단 고정 신청 막대</span></li>
+          <li><b>대응</b><span>휴대폰 우선, PC</span></li>
+        </ul>
+        <a class="open" href="./landing/index.html">랜딩 열어 보기</a>
+      </div>
+    </article>
+
+    <article class="work" data-kind="site">
+      <div class="work__shots">
+        <div class="shot"><img src="thumbs/hanbang-1.jpg" alt="한의원 첫 화면. 어두운 침실 사진 위에 제목과 밤 시간 눈금" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/hanbang-2.jpg" alt="버튼, 입력칸, 탭의 상태별 모습을 정리한 디자인 시스템 문서" width="1440" height="880" loading="lazy"></div>
+        <div class="shot"><img src="thumbs/hanbang-m.jpg" alt="한의원 사이트의 휴대폰 화면 세 장" width="1440" height="880" loading="lazy"></div>
+      </div>
+      <div class="work__info">
+        <p class="work__kind">홈페이지, 한의원</p>
+        <h2 class="work__title">온밤한의원</h2>
+        <p class="work__desc">잠과 두통만 보는 한의원입니다. 어느 시간대에 깨는지 고르면 밤 시간 눈금 위에 표시가 옮겨 갑니다. 색, 간격, 글자, 버튼 상태는 디자인 시스템 문서로 따로 정리했습니다.</p>
+        <ul class="facts">
+          <li><b>화면</b><span>메인, 의료진, 불면증, 검진, 치료 프로그램, 디자인 시스템</span></li>
+          <li><b>기능</b><span>수면 자가점검, 탭과 아코디언, 예약 양식</span></li>
+          <li><b>대응</b><span>PC, 휴대폰. Figma 파일로도 제공</span></li>
+        </ul>
+        <a class="open" href="./hanbang/index.html">사이트 열어 보기</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="note">
+    <p>위 일곱 가지는 굿딜픽이 업종을 정해 직접 기획하고 만든 작업입니다. 상호와 내용은 지어낸 것이고, 사진은 사용이 허락된 실제 사진입니다.</p>
+    <p>의뢰하신 작업은 주시는 참고 사이트와 업종에 맞춰 새로 잡습니다.</p>
+  </footer>
+</div>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filter button');
+  var works = document.querySelectorAll('.work');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      works.forEach(function (w) { w.hidden = !(b.dataset.f === 'all' || w.dataset.kind === b.dataset.f); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

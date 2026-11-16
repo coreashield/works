@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>주문 상세 | 차곡 주문·재고 관리</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="page" id="main">
+      <div class="page-h">
+        <div>
+          <nav class="crumb" aria-label="현재 위치" id="crumb"></nav>
+          <div class="headline"><h1 id="no"></h1><span id="stChip"></span><span id="lateTag"></span></div>
+          <p class="sub tn" id="sub"></p>
+        </div>
+        <div class="acts" id="acts"></div>
+      </div>
+
+      <div class="detail">
+        <div class="stack">
+          <section class="panel" aria-labelledby="linesT">
+            <div class="panel-h"><h2 id="linesT">주문 품목</h2><span class="note" id="linesNote"></span></div>
+            <div class="tbl-wrap">
+              <table class="tbl cards" id="lines">
+                <thead><tr><th scope="col">SKU</th><th scope="col">품목</th><th scope="col">로케이션</th><th scope="col" class="r">주문</th><th scope="col" class="r">출고</th><th scope="col" class="r">미출고</th><th scope="col" class="r">단가(원)</th><th scope="col" class="r">금액(원)</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="sumrow"><dl id="sum"></dl></div>
+          </section>
+
+          <section class="panel" aria-labelledby="stepsT">
+            <div class="panel-h"><h2 id="stepsT">진행 이력</h2><span class="note" id="stepsNote"></span></div>
+            <ol class="steps" id="steps"></ol>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="panel" aria-labelledby="custT">
+            <div class="panel-h"><h2 id="custT">거래처</h2></div>
+            <div class="panel-b"><dl class="kv" id="cust"></dl></div>
+          </section>
+          <section class="panel" aria-labelledby="shipT">
+            <div class="panel-h"><h2 id="shipT">출고·배송</h2></div>
+            <div class="panel-b"><dl class="kv" id="ship"></dl></div>
+          </section>
+          <section class="panel" aria-labelledby="memoT">
+            <div class="panel-h"><h2 id="memoT">메모</h2><span class="note" id="memoNote"></span></div>
+            <ul class="memos" id="memos"></ul>
+            <form class="memo-form" id="memoForm" novalidate>
+              <label class="sr" for="memoText">메모 내용</label>
+              <textarea class="ta" id="memoText" maxlength="200" placeholder="출고 시 주의할 점, 거래처와 통화한 내용" aria-describedby="memoErr memoCnt"></textarea>
+              <p class="err" id="memoErr" hidden></p>
+              <div class="row"><span class="hint tn" id="memoCnt">0 / 200</span><button type="submit" class="btn">메모 남기기</button></div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" hidden>
+  <h2 id="dlgT"></h2>
+  <form id="dlgForm" novalidate>
+    <div class="body" id="dlgBody"></div>
+    <div class="foot"><button type="button" class="btn" id="dlgCancel">닫기</button><button type="submit" class="btn btn-primary" id="dlgOk"></button></div>
+  </form>
+</div>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>전체 상품 | 칸칸문구</title>
+<meta name="description" content="칸칸문구의 노트, 플래너, 필기구, 책상 소품 전체 목록입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="notice on-ink">
+  <div class="wrap">
+    <p>5만원 이상 주문하면 무료배송, 오후 2시 전 결제는 오늘 출고합니다</p>
+    <ul class="notice-sub">
+      <li><button type="button" data-info="ship">배송 안내</button></li>
+      <li><button type="button" data-info="return">교환과 반품</button></li>
+      <li><button type="button" data-info="store">성수 매장 안내</button></li>
+    </ul>
+  </div>
+</div>
+<header class="head">
+  <div class="wrap head-row">
+    <a class="logo" href="index.html" aria-label="칸칸문구 홈">
+      <span class="logo-cell" aria-hidden="true">칸</span><span class="logo-cell" aria-hidden="true">칸</span><span class="logo-word" aria-hidden="true">문구</span>
+    </a>
+    <nav class="nav-scroll" aria-label="상품 종류">
+      <ul class="nav">
+        <li><a href="list.html?cat=note">노트</a></li>
+        <li><a href="list.html?cat=planner">플래너</a></li>
+        <li><a href="list.html?cat=pen">필기구</a></li>
+        <li><a href="list.html?cat=desk">책상 소품</a></li>
+        <li><a href="list.html" aria-current="page">전체 상품</a></li>
+        <li><a href="index.html#story">브랜드 이야기</a></li>
+      </ul>
+    </nav>
+    <div class="head-tools">
+      <a class="tool" href="list.html?find=1" aria-label="상품 검색">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <span class="tool-label">검색</span>
+      </a>
+      <a class="tool" href="cart.html" data-cart-link aria-label="장바구니">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="tool-label">장바구니</span>
+        <span class="cart-count" data-cart-count aria-hidden="true">4</span>
+      </a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav aria-label="현재 위치">
+      <ol class="crumb">
+        <li><a href="index.html">홈</a></li>
+        <li aria-current="page" id="crumb-now">전체 상품</li>
+      </ol>
+    </nav>
+    <div class="list-head">
+      <div>
+        <h1 class="list-title" id="list-title">전체 상품</h1>
+        <p class="list-desc" id="list-desc">칸칸문구에서 만들고 고른 문구 전부입니다. 노트는 종류가 달라도 3권부터 10% 할인됩니다.</p>
+      </div>
+      <form class="find" role="search" id="find-form">
+        <label class="sr" for="find">상품 이름으로 찾기</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="find" type="search" placeholder="노트, 연필, 모눈" autocomplete="off">
+      </form>
+    </div>
+
+    <div class="chips-scroll">
+      <div class="chips" role="group" aria-label="종류" id="cat-chips">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">전체 <small></small></button>
+        <button class="chip" type="button" data-cat="note" aria-pressed="false">노트 <small></small></button>
+        <button class="chip" type="button" data-cat="planner" aria-pressed="false">플래너 <small></small></button>
+        <button class="chip" type="button" data-cat="pen" aria-pressed="false">필기구 <small></small></button>
+        <button class="chip" type="button" data-cat="desk" aria-pressed="false">책상 소품 <small></small></button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="chips-scroll">
+        <div class="chips" role="group" aria-label="조건" id="flag-chips">
+          <button class="chip chip-check" type="button" data-flag="sale" aria-pressed="false">할인 중</button>
+          <button class="chip chip-check" type="button" data-flag="new" aria-pressed="false">신상품</button>
+          <button class="chip chip-check" type="button" data-flag="under" aria-pressed="false">1만원 아래</button>
+          <button class="chip chip-check" type="button" data-flag="stock" aria-pressed="false">품절 제외</button>
+        </div>
+      </div>
+      <div class="toolbar-end">
+        <p class="list-count" aria-live="polite"><b id="list-n">18</b>개</p>
+        <label class="sort"><span class="sr">정렬</span>
+          <select id="sort">
+            <option value="pick">칸칸 추천순</option>
+            <option value="new">새로 들어온 순</option>
+            <option value="low">낮은 가격순</option>
+            <option value="high">높은 가격순</option>
+            <option value="review">리뷰 많은 순</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <ul class="grid list-grid" id="list-grid"></ul>
+  </div>
+</main>
+<footer class="foot on-ink">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="index.html" aria-label="칸칸문구 홈">
+          <span class="logo-cell" aria-hidden="true">칸</span><span class="logo-cell" aria-hidden="true">칸</span><span class="logo-word" aria-hidden="true">문구</span>
+        </a>
+        <p class="foot-say">칸이 있어야<br>채우고 싶어집니다</p>
+      </div>
+      <nav aria-label="쇼핑">
+        <h3>쇼핑</h3>
+        <ul class="foot-links">
+          <li><a href="list.html">전체 상품</a></li>
+          <li><a href="list.html?cat=note">노트</a></li>
+          <li><a href="list.html?cat=planner">플래너</a></li>
+          <li><a href="list.html?cat=pen">필기구</a></li>
+          <li><a href="list.html?cat=desk">책상 소품</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="고객 안내">
+        <h3>고객 안내</h3>
+        <ul class="foot-links">
+          <li><button type="button" data-info="ship">배송 안내</button></li>
+          <li><button type="button" data-info="return">교환과 반품</button></li>
+          <li><button type="button" data-info="faq">자주 묻는 질문</button></li>
+        </ul>
+      </nav>
+      <nav aria-label="브랜드">
+        <h3>브랜드</h3>
+        <ul class="foot-links">
+          <li><a href="index.html#story">브랜드 이야기</a></li>
+          <li><button type="button" data-info="paper">종이와 제본</button></li>
+          <li><button type="button" data-info="store">성수 매장</button></li>
+        </ul>
+      </nav>
+    </div>
+    <ul class="foot-biz">
+      <li><b>상호</b>칸칸문구</li>
+      <li><b>대표</b>한서윤</li>
+      <li><b>사업장</b>서울 성동구 성수동</li>
+      <li><b>고객 안내</b>평일 오전 10시부터 오후 5시</li>
+      <li><b>성수 매장</b>화요일부터 일요일, 오전 11시부터 오후 8시</li>
+    </ul>
+    <p class="foot-copy">© 2019–2026 칸칸문구</p>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/list.js"></script>
+</body>
+</html>

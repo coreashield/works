@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>출고 리포트 | 차곡 주문·재고 관리</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="page" id="main">
+      <div class="page-h">
+        <div>
+          <h1>출고 리포트</h1>
+          <p class="sub tn" id="sub"></p>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn" id="printBtn"></button>
+          <button type="button" class="btn btn-primary" id="exportBtn"></button>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="조회 조건">
+        <form class="query" id="query" novalidate>
+          <div class="field wide"><span class="lbl" id="rangeL">출고일</span>
+            <div class="range" role="group" aria-labelledby="rangeL">
+              <label class="sr" for="from">시작일</label><input class="inp tn" type="date" id="from" min="2026-11-01" max="2026-11-16" aria-describedby="qErr">
+              <span aria-hidden="true">~</span>
+              <label class="sr" for="to">종료일</label><input class="inp tn" type="date" id="to" min="2026-11-01" max="2026-11-16" aria-describedby="qErr">
+            </div></div>
+          <div class="field"><label for="rMethod">출고 방법</label>
+            <select class="sel" id="rMethod"><option value="">전체</option><option>택배</option><option>화물</option><option>직배송</option><option>방문 수령</option></select></div>
+          <div class="field"><label for="rGrade">거래 등급</label>
+            <select class="sel" id="rGrade"><option value="">전체</option><option value="A">A등급</option><option value="B">B등급</option><option value="C">C등급</option></select></div>
+          <div class="field"><span class="lbl" id="presetL">빠른 선택</span>
+            <div class="radios" role="group" aria-labelledby="presetL" style="width:210px">
+              <label><input type="radio" name="preset" value="7">최근 7일</label>
+              <label><input type="radio" name="preset" value="m" checked>이번 달</label>
+              <label><input type="radio" name="preset" value="t">오늘</label>
+            </div></div>
+          <div class="acts"><button type="button" class="btn" id="resetBtn">초기화</button><button type="submit" class="btn btn-primary">조회</button></div>
+        </form>
+        <p class="err query-err" id="qErr" hidden></p>
+      </section>
+
+      <section class="panel" style="margin-top:12px" aria-labelledby="weekT">
+        <div class="panel-h"><h2 id="weekT">주차별 출고 실적</h2><span class="note" id="weekNote"></span></div>
+        <div class="tbl-wrap">
+          <table class="tbl stick" id="weeks" style="min-width:900px">
+            <thead><tr>
+              <th scope="col">주차</th>
+              <th scope="col">기간</th>
+              <th scope="col" class="r">영업일</th>
+              <th scope="col" class="r">출고(건)</th>
+              <th scope="col" class="r">수량(박스)</th>
+              <th scope="col" class="r">공급가액(원)</th>
+              <th scope="col" class="r">하루 평균(원)</th>
+              <th scope="col" class="r">전주 대비</th>
+              <th scope="col" class="r">정시 출고율</th>
+              <th scope="col" class="r">늦은 출고(건)</th>
+              <th scope="col" class="r">반품(건)</th>
+            </tr></thead>
+            <tbody id="weekRows"></tbody>
+            <tfoot id="weekFoot"></tfoot>
+          </table>
+          <div class="empty" id="weekEmpty" hidden><b>조회된 출고가 없습니다</b>기간이나 조건을 바꿔 다시 조회하세요.</div>
+        </div>
+        <p class="foot-note">정시 출고는 출고 예정일 당일까지 출고 완료 처리한 건입니다. 전주 대비는 하루 평균 공급가액을 비교하며, 진행 중인 주는 비교하지 않습니다.</p>
+      </section>
+
+      <div class="grid-2 even">
+        <section class="panel" aria-labelledby="lineT">
+          <div class="panel-h"><h2 id="lineT">일별 출고 금액</h2><span class="note">공급가액 기준, 일요일(휴무) 제외</span></div>
+          <div class="panel-b"><div class="legend" style="margin-bottom:6px"><span><i class="ln" style="border-color:#008F86"></i>출고 금액</span><span><i class="ln" style="border-color:#66716E;border-top-width:1px"></i><span id="avgKey"></span></span></div><div class="chart" id="line"></div></div>
+        </section>
+        <section class="panel" aria-labelledby="lateT">
+          <div class="panel-h"><h2 id="lateT">늦은 출고</h2><span class="note" id="lateNote"></span></div>
+          <div class="panel-b why-b"><h3 class="mini-h">사유별 건수</h3><div class="hbar why" id="whys"></div></div>
+          <ul class="alerts lates" id="lateList"></ul>
+        </section>
+      </div>
+
+      <div class="grid-2 even">
+        <section class="panel" aria-labelledby="itemT">
+          <div class="panel-h"><h2 id="itemT">많이 나간 품목</h2><span class="note" id="itemNote"></span>
+            <div class="acts"><a class="btn btn-sm" href="inventory.html">재고에서 보기</a></div></div>
+          <div class="tbl-wrap">
+            <table class="tbl stick" id="items" style="min-width:640px">
+              <thead><tr>
+                <th scope="col"><span class="rk"></span>품목</th>
+                <th scope="col" class="r">출고(박스)</th>
+                <th scope="col" class="r">공급가액(원)</th>
+                <th scope="col" class="r">현재 가용</th>
+                <th scope="col" class="r">재고 일수</th>
+                <th scope="col">입고 예정</th>
+              </tr></thead>
+              <tbody id="itemRows"></tbody>
+            </table>
+            <div class="empty" id="itemEmpty" hidden><b>조회된 출고가 없습니다</b>기간이나 조건을 바꿔 다시 조회하세요.</div>
+          </div>
+          <p class="foot-note">가용과 재고 일수는 조회 기간과 관계없이 지금 재고 기준입니다. 재고 일수 = 가용 ÷ 최근 2주 하루 평균 출고량.</p>
+        </section>
+        <section class="panel" aria-labelledby="methT">
+          <div class="panel-h"><h2 id="methT">출고 방법별</h2><span class="note">금액 단위 만원</span></div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="meths">
+              <thead><tr><th scope="col">방법</th><th scope="col" class="r">출고(건)</th><th scope="col" class="r">금액</th><th scope="col" class="r">비중</th><th scope="col" class="r">정시율</th><th scope="col" class="r">늦음</th></tr></thead>
+              <tbody id="methRows"></tbody>
+            </table>
+          </div>
+          <div class="panel-b"><h3 class="mini-h">품목군별 출고 금액 <span class="note">만원</span></h3><div class="hbar" id="cats"></div></div>
+        </section>
+      </div>
+
+      <section class="panel" style="margin-top:12px" aria-labelledby="custT">
+        <div class="panel-h"><h2 id="custT">거래처별 출고 실적</h2><span class="note" id="custNote"></span></div>
+        <div class="tbl-wrap">
+          <table class="tbl stick" id="tbl" style="min-width:940px">
+            <thead><tr>
+              <th scope="col" data-k="name"><button type="button" class="sortb">거래처</button></th>
+              <th scope="col">등급</th>
+              <th scope="col" class="r" data-k="n"><button type="button" class="sortb">출고(건)</button></th>
+              <th scope="col" class="r" data-k="qty"><button type="button" class="sortb">수량(박스)</button></th>
+              <th scope="col" class="r" data-k="amt" aria-sort="descending"><button type="button" class="sortb">공급가액(원)</button></th>
+              <th scope="col" class="r">부가세(원)</th>
+              <th scope="col" class="r">합계(원)</th>
+              <th scope="col">비중</th>
+              <th scope="col" class="r" data-k="ontime"><button type="button" class="sortb">정시 출고율</button></th>
+              <th scope="col" class="r">늦은 출고(건)</th>
+              <th scope="col" class="r">반품(건)</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+            <tfoot id="foot"></tfoot>
+          </table>
+          <div class="empty" id="empty" hidden><b>조회된 출고가 없습니다</b>기간이나 조건을 바꿔 다시 조회하세요.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>재고 현황 | 차곡 주문·재고 관리</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="page" id="main">
+      <div class="page-h">
+        <div>
+          <h1>재고 현황</h1>
+          <p class="sub tn" id="sub"></p>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn" id="exportBtn"></button>
+          <button type="button" class="btn btn-primary" id="adjustBtn"></button>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="재고">
+        <div class="tabs" role="tablist" aria-label="재고 보기" id="tabs">
+          <button type="button" class="tab" role="tab" id="tab-stock" aria-controls="p-stock" aria-selected="true" tabindex="0">품목별 재고<span class="n" id="nStock"></span></button>
+          <button type="button" class="tab" role="tab" id="tab-history" aria-controls="p-history" aria-selected="false" tabindex="-1">입출고 이력<span class="n" id="nHist"></span></button>
+        </div>
+
+        <div id="p-stock" role="tabpanel" aria-labelledby="tab-stock">
+          <div class="toolbar">
+            <div class="search"><label class="sr" for="q">품목 검색</label><span id="qIcon"></span>
+              <input class="inp" id="q" type="search" data-slash placeholder="품목명, SKU, 로케이션" autocomplete="off"></div>
+            <label class="sr" for="fZone">보관 동</label>
+            <select class="sel" id="fZone"><option value="">동 전체</option><option value="A">A동</option><option value="B">B동</option><option value="C">C동</option></select>
+            <label class="sr" for="fCat">품목군</label>
+            <select class="sel" id="fCat"><option value="">품목군 전체</option></select>
+            <label class="switch"><input type="checkbox" class="check" id="fLow"> 안전재고 미달만</label>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl cards inv" id="tbl">
+              <thead><tr>
+                <th scope="col" data-k="sku" aria-sort="ascending"><button type="button" class="sortb">SKU</button></th>
+                <th scope="col">품목</th>
+                <th scope="col" data-k="loc"><button type="button" class="sortb">로케이션</button></th>
+                <th scope="col" class="r" data-k="onHand"><button type="button" class="sortb">현재고</button></th>
+                <th scope="col" class="r">할당</th>
+                <th scope="col" class="r" data-k="avail"><button type="button" class="sortb">가용</button></th>
+                <th scope="col" class="r">안전재고</th>
+                <th scope="col" data-k="ratio"><button type="button" class="sortb">안전재고 대비</button></th>
+                <th scope="col" class="r" data-k="days"><button type="button" class="sortb">재고 일수</button></th>
+                <th scope="col">입고 예정</th>
+                <th scope="col"><span class="sr">작업</span></th>
+              </tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="empty" id="empty" hidden><b>조건에 맞는 품목이 없습니다</b>검색어나 동, 품목군 조건을 바꿔 보세요.</div>
+          </div>
+          <div class="pager"><span class="info" id="info"></span><span class="hint" style="margin-left:auto">단위: 박스. 가용 = 현재고 − 할당(미출고 주문 수량). 막대의 세로 눈금이 안전재고, 재고 일수 = 가용 ÷ 최근 2주 하루 평균 출고량.</span></div>
+        </div>
+
+        <div id="p-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+          <div class="toolbar">
+            <div class="search"><label class="sr" for="hq">이력 검색</label><span id="hqIcon"></span>
+              <input class="inp" id="hq" type="search" placeholder="품목명, SKU, 주문번호, 거래처" autocomplete="off"></div>
+            <label class="sr" for="hType">구분</label>
+            <select class="sel" id="hType"><option value="">구분 전체</option><option>입고</option><option>출고</option><option>반품 입고</option><option>실사 조정</option></select>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl cards" id="htbl">
+              <thead><tr><th scope="col">일시</th><th scope="col">구분</th><th scope="col">SKU</th><th scope="col">품목</th><th scope="col" class="r">수량(박스)</th><th scope="col">참조</th><th scope="col">거래처·공급처</th><th scope="col">처리</th></tr></thead>
+              <tbody id="hrows"></tbody>
+            </table>
+            <div class="empty" id="hempty" hidden><b>조건에 맞는 이력이 없습니다</b>검색어나 구분을 바꿔 보세요.</div>
+          </div>
+          <div class="pager"><span class="info" id="hinfo"></span><div class="pages"><button type="button" class="btn btn-sm" id="hmore">50건 더 보기</button></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dT" hidden>
+  <div class="drawer-h">
+    <div><h2 id="dT">재고 조정</h2><p class="subtxt tn" id="dSub"></p></div>
+    <button type="button" class="btn btn-quiet btn-icon" id="dClose" aria-label="닫기"></button>
+  </div>
+  <form id="adjForm" novalidate style="display:contents">
+    <div class="drawer-b">
+      <div class="sec" id="dPick">
+        <div class="field"><label for="aItem">품목<span class="req" aria-hidden="true">*</span></label>
+          <select class="sel" id="aItem" aria-describedby="aItemErr"><option value="">품목을 선택하세요</option></select>
+          <p class="err" id="aItemErr" hidden></p></div>
+      </div>
+      <div class="sec" id="dStock">
+        <dl class="stock3" id="dFigures"></dl>
+      </div>
+      <div class="sec">
+        <h3>조정 내용</h3>
+        <div class="form">
+          <div class="field"><span class="lbl" id="aTypeL">조정 유형</span>
+            <div class="radios" role="radiogroup" aria-labelledby="aTypeL">
+              <label><input type="radio" name="aType" value="in" checked>입고</label>
+              <label><input type="radio" name="aType" value="out">출고</label>
+              <label><input type="radio" name="aType" value="count">실사 조정</label>
+            </div></div>
+          <div class="two">
+            <div class="field"><label for="aQty"><span id="aQtyL">입고 수량</span> (박스)<span class="req" aria-hidden="true">*</span></label>
+              <input class="inp tn" id="aQty" inputmode="numeric" autocomplete="off" aria-describedby="aQtyErr">
+              <p class="err" id="aQtyErr" hidden></p></div>
+            <div class="field"><label for="aReason">사유<span class="req" aria-hidden="true">*</span></label>
+              <select class="sel" id="aReason" aria-describedby="aReasonErr"></select>
+              <p class="err" id="aReasonErr" hidden></p></div>
+          </div>
+          <div class="field"><label for="aMemo">메모 <span class="muted" style="font-weight:400" id="aMemoOpt">(선택)</span></label>
+            <input class="inp" id="aMemo" maxlength="60" autocomplete="off" aria-describedby="aMemoErr" placeholder="예: 3단 파렛트 하단 2박스 침수">
+            <p class="err" id="aMemoErr" hidden></p></div>
+          <p class="preview" id="aPreview" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="sec" id="dHist" style="border-bottom:0">
+        <h3>최근 입출고</h3>
+        <table class="mini"><thead><tr><th scope="col">일시</th><th scope="col">구분</th><th scope="col">참조</th><th scope="col" class="r">수량</th><th scope="col" class="r">잔량</th></tr></thead><tbody id="dMoves"></tbody></table>
+      </div>
+    </div>
+    <div class="drawer-f"><button type="button" class="btn" id="dCancel">취소</button><button type="submit" class="btn btn-primary">조정 저장</button></div>
+  </form>
+</aside>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/inventory.js"></script>
+</body>
+</html>

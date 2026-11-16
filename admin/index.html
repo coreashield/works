@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>대시보드 | 차곡 주문·재고 관리</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="page" id="main">
+      <div class="page-h">
+        <div>
+          <h1>오늘 출고 현황</h1>
+          <p class="sub tn" id="daySub"></p>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn" id="pickList"></button>
+          <a class="btn btn-primary" id="goReady" href="orders.html"></a>
+        </div>
+      </div>
+
+      <section class="panel flow" aria-labelledby="flowT">
+        <div class="flow-main">
+          <div class="flow-head">
+            <h2 id="flowT">오늘 출고 예정</h2>
+            <p><span class="big" id="flowTotal"></span> <span class="of" id="flowOf"></span></p>
+            <p class="right" id="flowRight"></p>
+          </div>
+          <div class="seg" id="flowSeg" aria-hidden="true"></div>
+          <nav class="stages" id="stages" aria-label="상태별 오늘 출고 예정 주문"></nav>
+        </div>
+        <div class="flow-side">
+          <h2>확인 필요</h2>
+          <ul class="todo" id="todo"></ul>
+        </div>
+      </section>
+
+      <div class="grid-2 even">
+        <section class="panel" aria-labelledby="chartT">
+          <div class="panel-h">
+            <h2 id="chartT">일별 출고 건수</h2><span class="note">최근 14일, 출고 완료 처리일 기준</span>
+            <div class="acts"><button type="button" class="btn btn-sm" id="chartToggle" aria-pressed="false"></button></div>
+          </div>
+          <div class="panel-b" id="chartBody">
+            <div class="legend" style="margin-bottom:6px"><span><i style="background:#008F86"></i>출고 완료</span><span><i style="background:#B5DCD9"></i>오늘 남은 예정</span></div>
+            <div class="chart" id="chart"></div>
+          </div>
+          <div class="tbl-wrap" id="chartTable" hidden></div>
+        </section>
+
+        <section class="panel" aria-labelledby="lowT">
+          <div class="panel-h"><h2 id="lowT">안전재고 미달</h2><span class="note" id="lowNote"></span>
+            <div class="acts"><a class="btn btn-sm" href="inventory.html?low=1">재고에서 보기</a></div></div>
+          <ul class="alerts" id="lowList"></ul>
+        </section>
+      </div>
+
+      <div class="grid-2 even">
+        <section class="panel" aria-labelledby="lateT">
+          <div class="panel-h"><h2 id="lateT">출고 지연 주문</h2><span class="note">출고 예정일이 지났는데 아직 출고되지 않은 주문</span>
+            <div class="acts"><a class="btn btn-sm" href="orders.html?late=1">전체 보기</a></div></div>
+          <div class="tbl-wrap">
+            <table class="tbl cards" id="lateTbl">
+              <thead><tr><th scope="col">주문번호</th><th scope="col">거래처</th><th scope="col">품목</th><th scope="col" class="r">금액(원)</th><th scope="col">출고 예정일</th><th scope="col">상태</th></tr></thead>
+              <tbody></tbody>
+              <tfoot></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <div class="stack">
+        <section class="panel" aria-labelledby="methT">
+          <div class="panel-h"><h2 id="methT">출고 방법별 마감</h2><span class="note">오늘 출고 예정 기준</span></div>
+          <div class="panel-b">
+            <table class="methods" id="methods">
+              <thead><tr><th scope="col">방법</th><th scope="col">마감</th><th scope="col">진행</th><th scope="col" class="r">완료 / 전체</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="inbT">
+          <div class="panel-h"><h2 id="inbT">입고 예정</h2><span class="note" id="inbNote"></span></div>
+          <div class="panel-b">
+            <table class="methods" id="inbound">
+              <thead><tr><th scope="col">입고일</th><th scope="col">품목</th><th scope="col" class="r">수량(박스)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

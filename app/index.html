@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>턱 클라이밍 앱 디자인 케이스 스터디</title>
+<meta name="description" content="볼더링 짐의 클래스 예약, 문제 기록, 입장권을 한 앱에 담은 모바일 앱 디자인과 동작 프로토타입.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/case.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="턱 클라이밍 앱 케이스 스터디"><span class="t-logo-mark">턱</span>클라이밍 앱 디자인</a>
+    <a class="t-btn" href="app.html">프로토타입 열기</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero wallbg">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>오늘 벽에 뭐가<br>붙었는지부터 보여주는<br>볼더링 짐 앱</h1>
+      <p class="hero-lead">클래스 예약, 푼 문제 기록, 입장권을 하나로 묶었습니다. 짐에서 쓰는 홀드 색을 그대로 앱의 난이도 언어로 삼았습니다.</p>
+      <dl class="facts">
+        <dt>한 일</dt><dd>UX 설계, UI 디자인, 동작 프로토타입</dd>
+        <dt>화면</dt><dd>주요 화면 6개, 바텀 시트 5종</dd>
+        <dt>플랫폼</dt><dd>iOS와 Android 공통 디자인</dd>
+        <dt>성격</dt><dd>자체 기획 작업</dd>
+      </dl>
+    </div>
+    <div class="hero-stage">
+      <span class="bolt g2" style="width:124px;height:114px;left:8px;bottom:128px" aria-hidden="true"></span>
+      <span class="t-tape" style="left:20px;bottom:92px" aria-hidden="true">스타트</span>
+      <span class="bolt g2" style="width:70px;height:66px;left:62px;top:318px" aria-hidden="true"></span>
+      <span class="bolt g2" style="width:92px;height:80px;left:4px;top:120px" aria-hidden="true"></span>
+      <span class="bolt g2" style="width:86px;height:92px;right:96px;top:22px" aria-hidden="true"></span>
+      <span class="t-tape" style="right:8px;top:52px;transform:rotate(3deg)" aria-hidden="true">탑</span>
+      <figure class="phone" style="--s:.74">
+        <div class="phone-body"><div class="phone-screen"><div inert data-app="#/home" aria-label="홈 화면 프로토타입"></div></div></div>
+      </figure>
+      <figure class="phone" style="--s:.62">
+        <div class="phone-body"><div class="phone-screen"><div inert data-app="#/log?seed=climbed" aria-label="기록 화면 프로토타입"></div></div></div>
+      </figure>
+    </div>
+  </div>
+  <div class="mat" aria-hidden="true"></div>
+</section>
+
+<section class="sec">
+  <div class="wrap brief">
+    <figure class="brief-photo">
+      <img src="img/send.jpg" alt="합판 천장 벽에 거꾸로 매달린 클라이머와 매트에 앉아 지켜보는 사람들" width="1800" height="1200">
+      <span class="t-tape t-tape--paper">짐에서는 다들 벽을 본다</span>
+    </figure>
+    <div>
+      <h2>예약 앱은 많은데, 벽을 아는 앱이 없었습니다</h2>
+      <p class="sec-lead">헬스장용 예약 앱을 그대로 쓰면 클라이밍 짐에서 가장 중요한 세 가지가 빠집니다. 이 세 가지를 화면 구조의 출발점으로 삼았습니다.</p>
+      <dl>
+        <div><dt>벽은 4주마다 바뀝니다</dt><dd>회원은 새 문제가 붙은 날 짐에 옵니다. 그 소식이 공지 게시판 안쪽에 있으면 늦습니다.</dd></div>
+        <div><dt>난이도는 숫자가 아니라 색입니다</dt><dd>"파랑 푸는 사람"이 실력을 말하는 방식입니다. 초급, 중급 같은 말은 벽 앞에서 쓰이지 않습니다.</dd></div>
+        <div><dt>기록의 단위는 문제 하나입니다</dt><dd>운동 시간이나 칼로리가 아니라, 어느 벽의 무슨 색을 몇 번 만에 풀었는지가 남아야 합니다.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--band wallbg" aria-labelledby="h-grade">
+  <div class="wrap t-scope">
+    <h2 id="h-grade">홀드 색 아홉 단계가 곧 디자인 시스템입니다</h2>
+    <p class="sec-lead">색마다 모양이 다른 홀드 칩을 만들고 단계 숫자를 넣었습니다. 클래스 대상, 필터, 기록, 차트가 모두 이 칩 하나로 말합니다.</p>
+    <ol class="grades">
+      <li><span class="t-hold t-hold--1" aria-hidden="true">1</span><strong>하양</strong><span class="num">VB</span><small>#FFFFFF<br>검정 숫자 17.5:1</small></li>
+      <li><span class="t-hold t-hold--2" aria-hidden="true">2</span><strong>노랑</strong><span class="num">V0</span><small>#FFC21A<br>검정 숫자 10.9:1</small></li>
+      <li><span class="t-hold t-hold--3" aria-hidden="true">3</span><strong>주황</strong><span class="num">V1</span><small>#FF7A1A<br>검정 숫자 6.8:1</small></li>
+      <li><span class="t-hold t-hold--4" aria-hidden="true">4</span><strong>초록</strong><span class="num">V2</span><small>#17874A<br>흰 숫자 4.6:1</small></li>
+      <li><span class="t-hold t-hold--5" aria-hidden="true">5</span><strong>파랑</strong><span class="num">V3</span><small>#1E6BE6<br>흰 숫자 4.9:1</small></li>
+      <li><span class="t-hold t-hold--6" aria-hidden="true">6</span><strong>빨강</strong><span class="num">V4</span><small>#D92B2B<br>흰 숫자 4.9:1</small></li>
+      <li><span class="t-hold t-hold--7" aria-hidden="true">7</span><strong>보라</strong><span class="num">V5</span><small>#7C3AED<br>흰 숫자 5.7:1</small></li>
+      <li><span class="t-hold t-hold--8" aria-hidden="true">8</span><strong>갈색</strong><span class="num">V6</span><small>#8A5A33<br>흰 숫자 5.9:1</small></li>
+      <li><span class="t-hold t-hold--9" aria-hidden="true">9</span><strong>검정</strong><span class="num">V7+</span><small>#17191B<br>흰 숫자 17.5:1</small></li>
+    </ol>
+
+    <div class="gray-proof">
+      <div>
+        <h3>색을 빼도 읽히는지 확인했습니다</h3>
+        <p>초록과 빨강, 파랑과 보라는 색각에 따라 비슷해 보입니다. 그래서 색은 세 가지 신호 중 하나일 뿐입니다. 모양과 숫자, 이름이 항상 같이 다닙니다.</p>
+      </div>
+      <div class="gray-rows">
+        <div class="gray-row"><span>앱에서</span><div>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--4" aria-hidden="true">4</span><span>초록 <b>V2</b></span></span>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--5" aria-hidden="true">5</span><span>파랑 <b>V3</b></span></span>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--6" aria-hidden="true">6</span><span>빨강 <b>V4</b></span></span>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--7" aria-hidden="true">7</span><span>보라 <b>V5</b></span></span>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--8" aria-hidden="true">8</span><span>갈색 <b>V6</b></span></span>
+        </div></div>
+        <div class="gray-row is-gray"><span>색 없이</span><div>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--4" aria-hidden="true">4</span><span>초록 <b>V2</b></span></span>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--5" aria-hidden="true">5</span><span>파랑 <b>V3</b></span></span>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--6" aria-hidden="true">6</span><span>빨강 <b>V4</b></span></span>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--7" aria-hidden="true">7</span><span>보라 <b>V5</b></span></span>
+          <span class="t-grade"><span class="t-hold t-hold--lg t-hold--8" aria-hidden="true">8</span><span>갈색 <b>V6</b></span></span>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-color">
+  <div class="wrap t-scope">
+    <h2 id="h-color">나머지 색은 벽과 초크, 그리고 테이프 한 줄</h2>
+    <p class="sec-lead">무지개색은 난이도가 다 씁니다. 그래서 바탕은 무채색으로 비우고, 브랜드색은 난이도 색 사이에 남은 자리에서 골랐습니다.</p>
+
+    <div class="pick">
+      <div class="pick-text">
+        <h3>브랜드색이 들어갈 자리는 초록과 파랑 사이였습니다</h3>
+        <p>난이도 색을 색상 순서로 놓으면 빈 곳이 두 군데입니다. 분홍 쪽은 빨강, 보라와 가까워 헷갈립니다. 청록 쪽은 짐에서 스타트와 탑 홀드 옆에 붙이는 테이프 색이기도 합니다.</p>
+      </div>
+      <div class="pick-fig">
+        <div class="hue" role="img" aria-label="색상 축 위의 난이도 색과 브랜드색. 빨강 0도, 주황 25도, 갈색 27도, 노랑 44도, 초록 147도, 테이프 민트 174도, 파랑 217도, 보라 262도.">
+          <span class="hue-cap">색상</span>
+          <div class="hue-track" aria-hidden="true">
+            <span class="t-hold t-hold--6" style="--x:0%">6</span>
+            <span class="t-hold t-hold--3 up1" style="--x:6.9%">3</span>
+            <span class="t-hold t-hold--8 up2" style="--x:7.5%">8</span>
+            <span class="t-hold t-hold--2" style="--x:12.2%">2</span>
+            <span class="t-hold t-hold--4" style="--x:40.8%">4</span>
+            <i class="stem" style="--x:48.3%"></i><span class="t-tape" style="--x:48.3%">테이프 민트</span>
+            <span class="t-hold t-hold--5" style="--x:60.3%">5</span>
+            <span class="t-hold t-hold--7" style="--x:72.8%">7</span>
+            <span class="t-hold t-hold--6 ghost" style="--x:100%">6</span>
+            <i class="deg" style="--x:0%">0°</i><i class="deg" style="--x:25%">90°</i><i class="deg" style="--x:50%">180°</i><i class="deg" style="--x:75%">270°</i><i class="deg" style="--x:100%">360°</i>
+            <span class="gap gap--in" style="--a:40.8%;--b:60.3%">비어 있던 자리</span>
+            <span class="gap" style="--a:72.8%;--b:100%">분홍 자리, 빨강과 보라 사이</span>
+          </div>
+        </div>
+        <div class="gray-rows lum">
+          <div class="gray-row"><span>양옆 색과</span><div>
+            <span class="t-grade"><span class="t-hold t-hold--lg t-hold--4" aria-hidden="true">4</span><span>초록 <b>50</b></span></span>
+            <span class="t-grade"><span class="t-tape" aria-hidden="true">스타트</span><span>민트 <b>76</b></span></span>
+            <span class="t-grade"><span class="t-hold t-hold--lg t-hold--5" aria-hidden="true">5</span><span>파랑 <b>48</b></span></span>
+          </div></div>
+          <div class="gray-row is-gray"><span>색 없이</span><div>
+            <span class="t-grade"><span class="t-hold t-hold--lg t-hold--4" aria-hidden="true">4</span><span>초록 <b>50</b></span></span>
+            <span class="t-grade"><span class="t-tape" aria-hidden="true">스타트</span><span>민트 <b>76</b></span></span>
+            <span class="t-grade"><span class="t-hold t-hold--lg t-hold--5" aria-hidden="true">5</span><span>파랑 <b>48</b></span></span>
+          </div></div>
+          <p class="lum-note">숫자는 명도(L*)입니다. 색상으로 이웃인 두 색보다 26 넘게 밝아서, 색을 못 봐도 밝기로 갈립니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="surf">
+      <div class="surf-stack">
+        <h3>바탕은 벽에서 가져온 다섯 겹</h3>
+        <p>넓게 깔리는 순서대로 겹쳤습니다. 줄마다 그 면 위에 실제로 올리는 글자색으로 적었습니다.</p>
+        <div class="layer layer--chalk">
+          <div class="band"><strong>초크</strong><span class="num">#F3F4F1</span><span>앱 바탕</span><em>보조 글자는 콘크리트 #5E6360, 5.6:1</em></div>
+          <div class="layer layer--wall">
+            <div class="band"><strong>벽</strong><span class="num">#E3E5E0</span><span>패널과 차트 바탕</span><em><span class="t-hold t-hold--sm t-hold--1" aria-hidden="true">1</span>흰 홀드가 보이는 회색</em></div>
+            <div class="layer layer--paper">
+              <div class="band"><strong>종이</strong><span class="num">#FFFFFF</span><span>티켓과 시트</span><em><i class="rule" aria-hidden="true"></i>구분선은 짙은 벽 #C9CCC6</em></div>
+              <div class="layer layer--rubber">
+                <div class="band"><strong>고무</strong><span class="num">#17191B</span><span>글자와 주 버튼</span><em>암벽화 밑창의 검정, 흰 글자 17.6:1</em></div>
+                <div class="layer layer--tape">
+                  <div class="band"><strong>테이프 민트</strong><span class="num">#14D1BE</span><span>지금 할 일 하나, 상태 표시</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="surf-meet">
+        <h3>민트는 난이도 색 바로 옆에 붙습니다</h3>
+        <div class="meet-panel">
+          <ul class="t-logs">
+            <li><span class="t-hold t-hold--5" aria-hidden="true">5</span><span><strong>파랑<b>V3</b></strong><span class="t-small">B구역 오버행, 4번 만에</span></span><span class="t-res">완등</span></li>
+            <li><span class="t-hold t-hold--4" aria-hidden="true">4</span><span><strong>초록<b>V2</b></strong><span class="t-small">B구역 오버행, 첫 시도에</span></span><span class="t-tape">플래시</span></li>
+            <li><span class="t-hold t-hold--6" aria-hidden="true">6</span><span><strong>빨강<b>V4</b></strong><span class="t-small">B구역 오버행, 6번 시도</span></span><span class="t-res t-res--try">시도 중</span></li>
+          </ul>
+        </div>
+        <ul class="rules">
+          <li><span class="t-tape" aria-hidden="true">플래시</span><p>민트 위 글자는 항상 고무색. <b>9.1:1</b></p></li>
+          <li><span class="t-tape is-bad" aria-hidden="true">플래시</span><p>흰 글자는 <b>1.9:1</b>이라 쓰지 않습니다.</p></li>
+          <li><span class="ring" aria-hidden="true">취소</span><p>포커스 링과 선은 짙은 민트 #006B63. 흰 바탕에서 <b>6.4:1</b></p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-screens">
+  <div class="wrap">
+    <h2 id="h-screens">화면은 실제로 움직입니다. 눌러 보세요</h2>
+    <p class="sec-lead">아래 폰은 그림이 아니라 프로토타입 그대로입니다. 예약하고, 취소하고, 문제를 기록하면 숫자가 따라 바뀝니다.</p>
+
+    <div class="shots">
+      <article class="shot">
+        <div class="shot-text">
+          <h3>홈의 첫 자리는 추천 클래스가 아니라 새 세팅</h3>
+          <p>새로 붙은 벽의 사진, 색별 문제 수, 그중 내가 푼 수를 맨 위에 둡니다. 바로 아래에 다음 예약이 종이 티켓처럼 놓입니다.</p>
+          <ul class="notes">
+            <li>클래스 줄마다 대상 난이도를 홀드 칩으로 표시</li>
+            <li>끝난 클래스와 마감은 흐리게, 칩도 회색으로</li>
+            <li>예약이 있는 날은 날짜 아래 테이프 조각</li>
+          </ul>
+        </div>
+        <div class="shot-phones">
+          <figure class="phone"><div class="phone-body"><div class="phone-screen"><div data-app="#/home" aria-label="홈 화면"></div></div></div><figcaption>홈<span>오늘의 세팅과 다음 예약</span></figcaption></figure>
+          <figure class="phone"><div class="phone-body"><div class="phone-screen"><div data-app="#/classes" aria-label="클래스 목록 화면"></div></div></div><figcaption>클래스<span>날짜 띠, 종류 필터, 남은 자리</span></figcaption></figure>
+        </div>
+      </article>
+
+      <article class="shot shot--flip">
+        <div class="shot-text">
+          <h3>예약은 시트 한 장에서 끝납니다</h3>
+          <p>인원, 암벽화 대여, 결제 방법을 한 장에 모았습니다. 버튼은 누르면 일어날 일을 그대로 적습니다. "이용권 1회로 예약"을 누르면 "예약됨"이 뜹니다.</p>
+          <ul class="notes">
+            <li>이용권이 모자라면 카드 결제로 알아서 바뀜</li>
+            <li>남은 자리는 숫자와 막대 두 가지로</li>
+            <li>취소 기한은 예약 전과 후 모두 같은 문장으로</li>
+          </ul>
+        </div>
+        <div class="shot-phones">
+          <figure class="phone"><div class="phone-body"><div class="phone-screen"><div data-app="#/class/4-1900" aria-label="클래스 상세 화면"></div></div></div><figcaption>클래스 상세<span>시간, 장소, 대상 난이도</span></figcaption></figure>
+          <figure class="phone"><div class="phone-body"><div class="phone-screen"><div data-app="#/class/4-1900?sheet=book&amp;shoes=1" aria-label="예약 시트"></div></div></div><figcaption>예약 시트<span>인원, 대여, 결제를 한 번에</span></figcaption></figure>
+        </div>
+      </article>
+
+      <article class="shot">
+        <div class="shot-text">
+          <h3>벽, 색, 결과. 세 번 눌러 문제 하나를 남깁니다</h3>
+          <p>완등, 플래시, 시도 중을 구분합니다. 처음 완등한 색이 나오면 최고 난이도가 바뀌고 차트가 한 칸 자랍니다.</p>
+          <ul class="notes">
+            <li>난이도 분포는 클라이머가 실제로 보는 피라미드 순서</li>
+            <li>흰 홀드 막대가 보이도록 차트 바탕은 벽 색</li>
+            <li>막대 옆 숫자는 막대 색이 아니라 글자색</li>
+          </ul>
+        </div>
+        <div class="shot-phones">
+          <figure class="phone"><div class="phone-body"><div class="phone-screen"><div data-app="#/log?scroll=236" aria-label="기록 화면"></div></div></div><figcaption>기록<span>주별 완등과 난이도 분포</span></figcaption></figure>
+          <figure class="phone"><div class="phone-body"><div class="phone-screen"><div data-app="#/log?sheet=log" aria-label="문제 기록 시트"></div></div></div><figcaption>문제 기록 시트<span>빨강 V4 첫 완등을 남기는 순간</span></figcaption></figure>
+        </div>
+      </article>
+
+      <article class="shot shot--flip">
+        <div class="shot-text">
+          <h3>입구에서 여는 화면엔 두 가지만 크게</h3>
+          <p>정기권이 며칠 남았는지와 입장 코드입니다. 코드는 30초마다 새로 그려지고, 일일권은 같은 화면에서 바로 삽니다.</p>
+          <ul class="notes">
+            <li>입장 코드의 모서리 표식도 홀드 모양</li>
+            <li>클래스 이용권 잔여 횟수는 예약, 취소와 함께 바뀜</li>
+            <li>마이에서 예약 취소, 알림, 암벽화 사이즈 관리</li>
+          </ul>
+        </div>
+        <div class="shot-phones">
+          <figure class="phone"><div class="phone-body"><div class="phone-screen"><div data-app="#/pass" aria-label="이용권 화면"></div></div></div><figcaption>이용권<span>입장권과 요금표</span></figcaption></figure>
+          <figure class="phone"><div class="phone-body"><div class="phone-screen"><div data-app="#/my" aria-label="마이 화면"></div></div></div><figcaption>마이<span>내 예약과 설정</span></figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-flow">
+  <div class="wrap">
+    <h2 id="h-flow">클래스 예약 흐름</h2>
+    <p class="sec-lead">수요일 저녁 풋워크 클래스를 이용권으로 예약하는 경우입니다. 홈에서 예약 완료까지 다섯 번, 오늘 클래스라면 네 번 누릅니다.</p>
+    <ol class="flow">
+      <li>
+        <div class="flow-step"><span>탭: 클래스, 수요일</span></div>
+        <figure class="phone"><div class="phone-body"><div class="phone-screen"><div inert data-app="#/classes?seed=empty&amp;d=2" aria-label="1단계, 날짜를 고른 클래스 목록"></div></div></div></figure>
+        <h3>날짜와 클래스 고르기</h3>
+        <p>날짜 띠에서 요일을 누르면 그날 시간표가 시간순으로 나옵니다.</p>
+      </li>
+      <li>
+        <div class="flow-step"><span>탭: 클래스 줄</span></div>
+        <figure class="phone"><div class="phone-body"><div class="phone-screen"><div inert data-app="#/class/2-1900?seed=empty" aria-label="2단계, 클래스 상세"></div></div></div></figure>
+        <h3>내 난이도에 맞는지 확인</h3>
+        <p>대상 홀드 색, 코치, 남은 자리를 보고 아래 고정 버튼으로 갑니다.</p>
+      </li>
+      <li>
+        <div class="flow-step"><span>탭: 예약하기</span></div>
+        <figure class="phone"><div class="phone-body"><div class="phone-screen"><div inert data-app="#/class/2-1900?seed=empty&amp;sheet=book" aria-label="3단계, 예약 시트"></div></div></div></figure>
+        <h3>인원, 대여, 결제 정하기</h3>
+        <p>기본값은 한 명, 이용권입니다. 바꿀 것이 없으면 그대로 진행합니다.</p>
+      </li>
+      <li>
+        <div class="flow-step"><span>탭: 이용권 1회로 예약</span></div>
+        <figure class="phone"><div class="phone-body"><div class="phone-screen"><div inert data-app="#/class/2-1900?seed=empty&amp;sheet=done&amp;book=2-1900" aria-label="4단계, 예약 완료"></div></div></div></figure>
+        <h3>예약됨</h3>
+        <p>언제 어느 벽에서 만나는지, 이용권이 몇 회 남았는지 바로 알려 줍니다.</p>
+      </li>
+      <li>
+        <div class="flow-step"><span>결과</span></div>
+        <figure class="phone"><div class="phone-body"><div class="phone-screen"><div inert data-app="#/home?seed=empty&amp;book=2-1900&amp;scroll=296" aria-label="5단계, 홈에 표시된 다음 예약"></div></div></div></figure>
+        <h3>홈에 다음 예약으로</h3>
+        <p>티켓이 홈에 놓이고, 클래스 날짜 띠에도 테이프가 붙습니다.</p>
+      </li>
+    </ol>
+    <div class="flow-foot">
+      <div><span class="num">5<small>번</small></span><p>홈에서 다른 요일 클래스를 예약하기까지 누르는 횟수. 오늘 클래스는 네 번입니다</p></div>
+      <div><span class="num">2<small>번</small></span><p>마이에서 예약을 취소하기까지. 돌려받는 이용권이나 금액을 먼저 보여 줍니다</p></div>
+      <div><span class="num">3<small>시간 전</small></span><p>무료 취소 기한. 상세, 완료 시트, 홈 티켓에 같은 말로 적습니다</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--band wallbg" aria-labelledby="h-parts">
+  <div class="wrap">
+    <h2 id="h-parts">엄지로 누르는 부품들</h2>
+    <p class="sec-lead">초크 묻은 손으로도 눌리게 크고 두껍게 만들었습니다. 면의 종류를 나눠서 화면이 같은 카드의 반복이 되지 않게 했습니다.</p>
+    <div class="board t-scope">
+      <div class="cell c5">
+        <div class="demo demo--col">
+          <button type="button" class="t-btn t-btn--tape t-btn--block">이용권 1회로 예약</button>
+          <button type="button" class="t-btn t-btn--block">내 예약 보기</button>
+          <button type="button" class="t-btn t-btn--line t-btn--block">예약 취소</button>
+          <div class="demo-line"><button type="button" class="t-btn t-btn--sm">푼 문제 기록</button><button type="button" class="t-btn t-btn--sm t-btn--line">취소</button></div>
+        </div>
+        <div class="cap"><h3>버튼</h3><p>높이 56, 모서리 18. 줄 안에 들어가는 작은 버튼도 44. 민트는 한 화면에 하나, 지금 할 일에만 씁니다.</p></div>
+      </div>
+      <div class="cell c7">
+        <div class="demo demo--col">
+          <div class="demo-holds"><span class="t-hold t-hold--lg t-hold--1" aria-hidden="true">1</span><span class="t-hold t-hold--lg t-hold--2" aria-hidden="true">2</span><span class="t-hold t-hold--lg t-hold--3" aria-hidden="true">3</span><span class="t-hold t-hold--lg t-hold--4" aria-hidden="true">4</span><span class="t-hold t-hold--lg t-hold--5" aria-hidden="true">5</span><span class="t-hold t-hold--lg t-hold--6" aria-hidden="true">6</span><span class="t-hold t-hold--lg t-hold--7" aria-hidden="true">7</span><span class="t-hold t-hold--lg t-hold--8" aria-hidden="true">8</span><span class="t-hold t-hold--lg t-hold--9" aria-hidden="true">9</span></div>
+          <div class="demo-sizes">
+            <span><span class="t-hold t-hold--xl t-hold--6" aria-hidden="true">6</span><small>64 프로필</small></span>
+            <span><span class="t-hold t-hold--lg t-hold--6" aria-hidden="true">6</span><small>40 기록 시트</small></span>
+            <span><span class="t-hold t-hold--6" aria-hidden="true">6</span><small>28 목록</small></span>
+            <span><span class="t-hold t-hold--sm t-hold--6" aria-hidden="true">6</span><small>22 시간표</small></span>
+          </div>
+          <div class="demo-line demo-combo">
+            <span class="t-grade"><span class="t-hold t-hold--7" aria-hidden="true">7</span><span>보라 <b>V5</b></span></span>
+            <span class="t-range"><span class="t-hold t-hold--sm t-hold--3" aria-hidden="true">3</span><span class="t-hold t-hold--sm t-hold--4" aria-hidden="true">4</span><span class="t-hold t-hold--sm t-hold--5" aria-hidden="true">5</span><span class="t-range-label">주황~파랑</span></span>
+            <span class="t-range t-row--off"><span class="t-hold t-hold--sm t-hold--2" aria-hidden="true">2</span><span class="t-hold t-hold--sm t-hold--3" aria-hidden="true">3</span><span class="t-range-label">끝난 클래스</span></span>
+          </div>
+        </div>
+        <div class="cap"><h3>홀드 칩</h3><p>아홉 단계의 윤곽이 모두 다릅니다. 크기는 네 가지, 범위는 칩을 이어 붙이고 이름을 답니다.</p></div>
+      </div>
+      <div class="cell c7">
+        <div class="demo">
+          <ul class="t-rows">
+            <li><div class="t-row"><span class="t-row-time"><span class="t-num">18:30</span><span>70분</span></span><span class="t-row-main"><strong>슬랩 밸런스 클리닉</strong><span>다은 코치, A구역 슬랩월</span><span class="t-range"><span class="t-hold t-hold--sm t-hold--3" aria-hidden="true">3</span><span class="t-hold t-hold--sm t-hold--4" aria-hidden="true">4</span><span class="t-hold t-hold--sm t-hold--5" aria-hidden="true">5</span><span class="t-range-label">주황~파랑</span></span></span><span class="t-row-state"><b>2</b>자리</span></div></li>
+            <li><div class="t-row" style="border-bottom:0"><span class="t-row-time"><span class="t-num">19:30</span><span>80분</span></span><span class="t-row-main"><strong>빨강 도전 4주반</strong><span>지후 코치, D구역 볼륨월</span><span class="t-range"><span class="t-hold t-hold--sm t-hold--5" aria-hidden="true">5</span><span class="t-hold t-hold--sm t-hold--6" aria-hidden="true">6</span><span class="t-range-label">파랑~빨강</span></span></span><span class="t-row-state"><span class="t-tape">예약됨</span></span></div></li>
+          </ul>
+        </div>
+        <div class="cap"><h3>클래스 줄</h3><p>시간을 가장 크게. 카드로 감싸지 않고 선으로만 나눠서 스크롤 없이 네 줄이 보입니다.</p></div>
+      </div>
+      <div class="cell cell--wall c5">
+        <div class="demo demo--col">
+          <div class="t-ticket" style="cursor:default"><span class="t-ticket-stub"><span class="t-num">19:30</span><span>오늘</span></span><span class="t-ticket-body"><strong>빨강 도전 4주반</strong><span>지후 코치, D구역 볼륨월</span></span></div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;padding-top:8px"><span class="t-tape">예약됨</span><span class="t-tape">플래시</span><span class="t-tape t-tape--rubber">새 세팅 11.14</span></div>
+          <div class="t-toast is-on demo-toast">기록됨. 빨강 V4 완등</div>
+        </div>
+        <div class="cap"><h3>티켓, 테이프, 토스트</h3><p>예약은 귀가 파인 티켓, 상태는 비뚤게 붙인 테이프 조각. 결과는 아래에서 올라오는 한 줄로 알립니다.</p></div>
+      </div>
+      <div class="cell c5">
+        <div class="demo demo--col">
+          <div class="demo-pair">
+            <span class="t-step" role="group" aria-label="인원 예시"><button type="button" aria-label="줄이기">−</button><output>2</output><button type="button" aria-label="늘리기">+</button></span>
+            <button type="button" class="t-switch" role="switch" aria-checked="true" aria-label="암벽화 대여 예시"></button>
+          </div>
+          <div class="t-opts">
+            <div class="t-opt"><input type="radio" name="demo-pay" id="demo-pay-1" checked><label class="t-opt-face" for="demo-pay-1"><span>클래스 이용권 1회 쓰기<small>지금 4회, 예약하면 3회 남아요</small></span></label></div>
+            <div class="t-opt"><input type="radio" name="demo-pay" id="demo-pay-2"><label class="t-opt-face" for="demo-pay-2"><span>카드로 결제<small>등록한 카드, 25,000원</small></span></label></div>
+          </div>
+        </div>
+        <div class="cap"><h3>스테퍼, 스위치, 선택지</h3><p>버튼 48, 선택지 56. 스위치는 보이는 크기보다 넓게 눌리고, 고른 선택지는 고무색으로 뒤집힙니다.</p></div>
+      </div>
+      <div class="cell c7">
+        <div class="demo demo--col">
+          <div class="t-dates" aria-hidden="true">
+            <span class="t-date" aria-pressed="true"><span>오늘</span><b>16</b><i></i></span>
+            <span class="t-date"><span>화</span><b>17</b></span>
+            <span class="t-date"><span>수</span><b>18</b><i></i></span>
+            <span class="t-date"><span>목</span><b>19</b></span>
+            <span class="t-date"><span>금</span><b>20</b></span>
+            <span class="t-date"><span>토</span><b>21</b></span>
+            <span class="t-date"><span>일</span><b>22</b></span>
+          </div>
+          <div class="demo-line" style="gap:8px"><span class="t-chip" aria-pressed="true">전체</span><span class="t-chip">입문·초급</span><span class="t-chip">중급</span><span class="t-chip">테크닉</span></div>
+          <div class="t-switchrow"><span>예약할 수 있는 클래스만</span><button type="button" class="t-switch" role="switch" aria-checked="false" aria-label="예약할 수 있는 클래스만 예시"></button></div>
+        </div>
+        <div class="cap"><h3>날짜 띠와 필터</h3><p>일주일이 한 줄에. 고른 날은 고무색, 예약이 있는 날은 숫자 아래 테이프.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec--band type" aria-labelledby="h-type">
+  <div class="wrap">
+    <h2 id="h-type">글자는 두 벌. 한글은 SUIT, 숫자는 좁고 키 큰 것으로</h2>
+    <div class="type-grid">
+      <div class="type-col">
+        <span>SUIT<em>한글과 문장 전부</em></span>
+        <p class="type-big">B구역 벽이 바뀌었어요</p>
+        <ul class="scale">
+          <li><span>26</span><span style="font-size:26px;font-weight:800;letter-spacing:-.025em">화면 제목, 800</span></li>
+          <li><span>17</span><span style="font-size:17px;font-weight:800">클래스 이름과 버튼, 800</span></li>
+          <li><span>15</span><span style="font-size:15px;font-weight:500">본문, 500</span></li>
+          <li><span>13</span><span style="font-size:13px;font-weight:600;color:#C9CCC6">보조 설명, 600</span></li>
+        </ul>
+      </div>
+      <div class="type-col">
+        <span>Big Shoulders Display<em>시간, 등급, 개수, 가격</em></span>
+        <p class="type-nums">19:30</p>
+        <p class="type-nums-2"><span>V4</span><span>124</span><span>30,000<small>원</small></span><span>3 / 28</span></p>
+        <ul class="scale">
+          <li><span>72</span><span>화면에 하나뿐인 큰 숫자</span></li>
+          <li><span>34</span><span>결제할 금액, 누적 완등</span></li>
+          <li><span>30</span><span>시간표의 시작 시각</span></li>
+          <li><span>17</span><span>홀드 칩 옆 V등급</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-check">
+  <div class="wrap">
+    <h2 id="h-check">마감하면서 잰 것들</h2>
+    <p class="sec-lead">화면 6개와 시트 5종을 상태별로 열어 놓고 하나씩 쟀습니다. 가장 나쁜 값을 적습니다.</p>
+    <table class="checks">
+      <thead><tr><th scope="col">항목</th><th scope="col">잰 범위</th><th scope="col">결과</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">누르는 영역</th><td>버튼, 링크, 스위치, 차트 막대까지 전부</td><td><span class="num">44<small>× 44</small></span>시트 닫기 버튼. 주 버튼은 높이 56</td></tr>
+        <tr><th scope="row">글자 대비</th><td>본문, 보조 글자, 홀드 칩 안 숫자, 테이프 글자</td><td><span class="num">4.56<small>: 1</small></span>초록 칩의 흰 숫자. 기준 4.5를 넘습니다</td></tr>
+        <tr><th scope="row">색 없이 읽기</th><td>아홉 단계를 회색조로 바꿔 놓고 구분</td><td><span class="num">3<small>가지 신호</small></span>모양, 숫자, 이름이 색과 같이 다닙니다</td></tr>
+        <tr><th scope="row">키보드</th><td>시트 5종을 Tab과 Esc만으로 조작</td><td><span class="num">3<small>px 링</small></span>포커스는 시트 안에서 돌고, Esc로 닫으면 연 버튼으로 돌아갑니다</td></tr>
+        <tr><th scope="row">좁은 화면</th><td>폭 320부터 430까지</td><td><span class="num">0<small>곳</small></span>가로로 넘치거나 잘리는 글자 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="try wallbg">
+  <div class="wrap">
+    <div>
+      <h2>직접 예약하고, 기록해 보세요</h2>
+      <p>프로토타입은 설치 없이 브라우저에서 열립니다. 휴대폰으로 열면 실제 앱처럼 꽉 찹니다.</p>
+    </div>
+    <a class="t-btn t-btn--tape" href="app.html">프로토타입 열기</a>
+  </div>
+  <div class="mat" aria-hidden="true"></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>턱 클라이밍 앱 디자인. UX 설계, UI 디자인, 동작 프로토타입</span>
+    <span>사진은 Unsplash의 무료 사진을 썼습니다.</span>
+  </div>
+</footer>
+<script src="js/app.js"></script>
+</body>
+</html>

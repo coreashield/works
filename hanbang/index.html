@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온밤한의원 | 잠과 두통을 보는 한의원</title>
+<meta name="description" content="잠과 두통만 진료하는 연남동 온밤한의원. 여섯 문항 수면 자가점검과 4단계 검진으로 원인부터 확인합니다.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="온밤한의원 | 잠과 두통을 보는 한의원"><meta property="og:description" content="잠과 두통만 진료하는 연남동 온밤한의원. 여섯 문항 수면 자가점검과 4단계 검진으로 원인부터 확인합니다."><meta property="og:image" content="img/morning-room.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/site.css">
+</head>
+<body class="">
+<a class="skip btn btn--primary btn--sm" href="#main">본문으로 건너뛰기</a>
+<header class="header" data-layer="Header">
+  <div class="container header__bar">
+    <a class="logo" href="index.html" aria-label="온밤한의원 첫 화면"><svg class="logo__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--action-primary)"/><path d="M15.5 5.2a7 7 0 1 0 3.3 9.6 5.6 5.6 0 0 1-3.3-9.6z" fill="var(--accent-mark)"/></svg>온밤한의원</a>
+    <nav class="nav" aria-label="주 메뉴"><ul class="nav__list"><li><a class="nav__link" href="doctor.html">의료진 소개</a></li><li><a class="nav__link" href="insomnia.html">불면증</a></li><li><a class="nav__link" href="check.html">4단계 검진</a></li><li><a class="nav__link" href="care.html">치료 프로그램</a></li></ul></nav>
+    <a class="btn btn--primary btn--sm header__cta" href="care.html#reserve">진료 예약</a>
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+  </div>
+  <div class="container drawer" id="drawer" data-drawer><a href="doctor.html">의료진 소개</a><a href="insomnia.html">불면증</a><a href="check.html">4단계 검진</a><a href="care.html">치료 프로그램</a><a class="btn btn--secondary" href="insomnia.html#selfcheck">수면 자가점검</a></div>
+</header>
+<main id="main">
+<section class="hero on-dark" data-layer="Hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <h1 class="t-display">새벽 세 시에 깨는 데에는<br>이유가 있습니다</h1>
+      <p class="t-body-lg sub">온밤한의원은 잠과 두통만 봅니다. 몇 시에 깨는지, 깨기 전에 몸이 어땠는지부터 묻고, 검사 결과를 같이 보면서 치료 순서를 정합니다.</p>
+      <div class="row"><a class="btn btn--accent" href="insomnia.html#selfcheck">수면 자가점검 해 보기</a><a class="btn btn--ghost-inverse" href="care.html#reserve">진료 예약</a></div>
+      <p class="hero__note">자가점검은 여섯 문항이고, 이름이나 번호는 묻지 않습니다.</p>
+    </div>
+    <div class="ruler" data-ruler data-tabs data-layer="NightRuler">
+      <h2 class="ruler__q" id="ruler-label">어느 시간대가 가장 힘드신가요</h2>
+      <div class="ruler__tabs" role="tablist" aria-labelledby="ruler-label"><button class="ruler__tab" role="tab" id="rt-0" aria-controls="rp-0" aria-selected="false" tabindex="-1" data-from="0" data-to="2.3">누워도 잠이 안 온다</button><button class="ruler__tab" role="tab" id="rt-1" aria-controls="rp-1" aria-selected="true" tabindex="0" data-from="3.2" data-to="5.2">새벽에 깨서 다시 못 잔다</button><button class="ruler__tab" role="tab" id="rt-2" aria-controls="rp-2" aria-selected="false" tabindex="-1" data-from="5.5" data-to="8">너무 일찍 눈이 떠진다</button></div>
+      <div class="night" role="img" aria-label="밤 11시부터 아침 7시까지, 고른 유형에서 흔히 깨어 있는 시간대를 치자색 띠로 표시한 그림">
+      <ol class="night__stages" aria-hidden="true"><li>깸</li><li>얕은 잠</li><li>깊은 잠</li></ol>
+      <div class="night__plot" aria-hidden="true">
+        <span class="night__band" data-ruler-span style="left:40.00%;width:25.00%"></span>
+        <svg viewBox="0 0 800 96" preserveAspectRatio="none"><line class="night__grid" x1="0" x2="800" y1="12" y2="12"/><line class="night__grid" x1="0" x2="800" y1="48" y2="48"/><line class="night__grid" x1="0" x2="800" y1="84" y2="84"/><path class="night__line" data-night-line="0" d="M0 12H230V48H280V84H390V48H460V84H530V48H760V12H800" hidden/><path class="night__line" data-night-line="1" d="M0 12H40V48H90V84H220V48H320V12H520V48H630V84H680V48H770V12H800"/><path class="night__line" data-night-line="2" d="M0 12H30V48H80V84H200V48H270V84H370V48H550V12H800" hidden/></svg>
+      </div>
+      <ol class="night__ticks" aria-hidden="true"><li style="left:0.00%"><span>밤 11시</span></li><li style="left:12.50%"><span>자정</span></li><li style="left:25.00%"><span>1시</span></li><li style="left:37.50%"><span>2시</span></li><li style="left:50.00%"><span>3시</span></li><li style="left:62.50%"><span>4시</span></li><li style="left:75.00%"><span>5시</span></li><li style="left:87.50%"><span>6시</span></li><li style="left:100.00%"><span>7시</span></li></ol>
+    </div>
+      <div class="ruler__panel" role="tabpanel" id="rp-0" aria-labelledby="rt-0" hidden><p><strong>입면 장애</strong> 누운 뒤 한 시간이 넘도록 머리가 식지 않는 밤입니다. 저녁 시간의 긴장과 체온이 내려가는 속도를 먼저 봅니다.</p><a class="textlink" href="insomnia.html#types">입면 장애 치료 보기</a></div><div class="ruler__panel" role="tabpanel" id="rp-1" aria-labelledby="rt-1"><p><strong>수면 유지 장애</strong> 새벽 2시에서 4시 사이에 깨는 분이 가장 많습니다. 깰 때 심장이 뛰는지, 땀이 나는지에 따라 치료가 달라집니다.</p><a class="textlink" href="insomnia.html#types">수면 유지 장애 치료 보기</a></div><div class="ruler__panel" role="tabpanel" id="rp-2" aria-labelledby="rt-2" hidden><p><strong>조기 각성</strong> 다섯 시 전에 눈이 떠져 하루가 길어지는 밤입니다. 낮 동안 기력이 언제 떨어지는지와 함께 살핍니다.</p><a class="textlink" href="insomnia.html#types">조기 각성 치료 보기</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="진료 안내" data-layer="Facts">
+  <div class="container"><dl class="facts__list">
+    <div><dt>오늘 진료</dt><dd data-today>평일 오전 10시 ~ 오후 8시</dd></div>
+    <div><dt>첫 방문</dt><dd>검진을 포함해 80분, 원장과는 40분</dd></div>
+    <div><dt>새 환자 예약</dt><dd>한 시간에 한 분만 받습니다</dd></div>
+    <div><dt>비급여 진료비</dt><dd><a class="textlink" href="care.html#fee">첫 검진 6만 원, 전체 보기</a></dd></div>
+  </dl></div>
+</section>
+
+<section class="section" data-layer="Intro">
+  <div class="container intro">
+    <div class="stack">
+      <h2 class="t-h2">개원하고 10년, 잠과 두통 두 가지만 봤습니다</h2>
+      <p class="t-body-lg">잠은 하루 전체의 결과입니다. 그래서 처음 오시면 밤 이야기보다 낮 이야기를 더 길게 듣습니다. 커피는 몇 시에 마지막으로 마셨는지, 퇴근하고 잠자리에 들기까지 무엇을 하는지 같은 것들입니다.</p>
+      <p class="sub">첫날에는 처방보다 수면 일기를 먼저 드립니다. 2주 동안 적어 오신 기록을 화면에 띄워 놓고, 어디서부터 손댈지 같이 정합니다.</p>
+      <a class="textlink" href="doctor.html">서윤재 원장이 진료하는 방식</a>
+    </div>
+    <figure class="figure"><div class="media media--32"><img src="img/morning-room.jpg" alt="둥근 창으로 아침 빛이 들어오는 방과 헝클어진 흰 이불" loading="lazy" width="1600" height="1067"></div>
+      <figcaption>치료가 끝났는지는 밤이 아니라 아침에 확인합니다. 깬 뒤 다시 눕고 싶지 않은 날이 주 5일을 넘으면 마무리를 이야기합니다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="section section--tint" data-layer="Areas">
+  <div class="container">
+    <div class="areas__head">
+      <div class="stack-sm"><h2 class="t-h2">진료 영역</h2><p class="sub">증상 이름을 몰라도 괜찮습니다. 하루 중 언제 힘든지로 찾아보세요.</p></div>
+      <div class="areas__axis" aria-hidden="true"><p class="t-caption">주로 힘든 시간대</p><ol class="dayticks"><li style="left:0%"><span>정오</span></li><li style="left:25%"><span>저녁 6시</span></li><li style="left:50%"><span>자정</span></li><li style="left:75%"><span>아침 6시</span></li><li style="left:100%"><span>정오</span></li></ol></div>
+    </div>
+    <ul class="areas"><li><a class="area" href="insomnia.html"><span class="area__name">불면증</span><span class="area__desc">잠들기 어렵거나, 자다 깨거나, 너무 일찍 깨는 잠</span>
+          <span class="area__when"><span class="daystrip" aria-hidden="true"><i style="left:45.83%;width:33.33%"></i></span><span class="area__time">밤 11시 ~ 아침 7시</span></span></a></li><li><a class="area" href="insomnia.html#types"><span class="area__name">갱년기 불면</span><span class="area__desc">열이 오르면서 잠이 끊기는 시기의 잠</span>
+          <span class="area__when"><span class="daystrip" aria-hidden="true"><i style="left:54.17%;width:14.58%"></i></span><span class="area__time">새벽 1시 ~ 4시 반</span></span></a></li><li><a class="area" href="check.html"><span class="area__name">수면 중 식은땀</span><span class="area__desc">자는 동안 옷이 젖을 만큼 나는 땀</span>
+          <span class="area__when"><span class="daystrip" aria-hidden="true"><i style="left:58.33%;width:12.50%"></i></span><span class="area__time">새벽 2시 ~ 5시</span></span></a></li><li><a class="area" href="check.html"><span class="area__name">낮 졸림과 피로</span><span class="area__desc">충분히 누워 있었는데도 개운하지 않은 낮</span>
+          <span class="area__when"><span class="daystrip" aria-hidden="true"><i style="left:4.17%;width:12.50%"></i></span><span class="area__time">오후 1시 ~ 4시</span></span></a></li><li><a class="area" href="care.html#programs"><span class="area__name">만성 두통</span><span class="area__desc">진통제를 먹어도 주 2회 넘게 되풀이되는 두통</span>
+          <span class="area__when"><span class="daystrip" aria-hidden="true"><i style="left:10.42%;width:22.92%"></i></span><span class="area__time">오후 2시 반 ~ 저녁 8시</span></span></a></li><li><a class="area" href="care.html#programs"><span class="area__name">편두통</span><span class="area__desc">빛과 소리에 예민해지고 속이 울렁거리는 두통</span>
+          <span class="area__when"><span class="daystrip" aria-hidden="true"><i style="left:75.00%;width:16.67%"></i></span><span class="area__time">아침 6시 ~ 10시</span></span></a></li></ul>
+    <p class="t-caption areas__note">시간대는 진료실에서 자주 듣는 범위를 옮긴 것이고, 사람마다 다릅니다.</p>
+  </div>
+</section>
+
+<section class="section" data-layer="Talks">
+  <div class="container talks">
+    <div class="stack talks__head">
+      <h2 class="t-h2">진료실에서 자주 받는 질문</h2>
+      <p class="sub">같은 질문을 하루에도 몇 번씩 받습니다. 진료 시간에 다 못 한 설명을 원장이 5분에서 8분 길이 영상으로 남겼습니다.</p>
+      <ul class="talks__list"><li><a class="talk" href="insomnia.html#types"><span class="talk__topic">새벽 각성</span><span class="talk__title">새벽 3시마다 깨는 몸에서 일어나는 일</span><span class="talk__len">6분 48초</span></a></li><li><a class="talk" href="insomnia.html#diary"><span class="talk__topic">불면증</span><span class="talk__title">잠이 안 올 때 누워서 버티면 안 되는 이유</span><span class="talk__len">7분 12초</span></a></li><li><a class="talk" href="care.html#treatments"><span class="talk__topic">긴장성 두통</span><span class="talk__title">뒷목이 굳으면 왜 머리가 조여 올까</span><span class="talk__len">8분 5초</span></a></li></ul>
+    </div>
+    <a class="talk-feature" href="care.html#treatments" data-layer="Talk/Feature">
+      <span class="media media--169 talk-feature__thumb"><img src="img/tea-table.jpg" alt="나무 탁자 위에 놓인 찻잔과 접시에 덜어 놓은 찻잎" loading="lazy" width="1600" height="900"><span class="talk-feature__play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="var(--text-primary)"/></svg></span></span>
+      <span class="talk__topic">생활 처방</span>
+      <span class="talk-feature__title">저녁에 마셔도 되는 차, 오후 두 시부터 피할 차</span>
+      <span class="talk__len">5분 31초</span>
+    </a>
+  </div>
+</section>
+
+<section class="section section--dark on-dark" data-layer="Doctor-Message">
+  <div class="container">
+    <blockquote class="quote">
+      <p class="quote__text">못 잔 날을 세지 말고, 잘 잔 날이 어땠는지를 같이 찾아봅시다. 잠은 애써서 오는 것이 아니라 몸이 준비되면 따라오는 것입니다.</p>
+      <footer class="quote__by"><span>대표원장 서윤재</span><a class="textlink" href="doctor.html">처음 오시는 분께 쓴 글 읽기</a></footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="section" data-layer="Notice">
+  <div class="container notice">
+    <div class="stack">
+      <h2 class="t-h2">12월 진료 일정</h2>
+      <table class="cal" data-layer="Calendar"><caption class="sr-only">2026년 12월 진료 일정</caption>
+        <thead><tr><th scope="col">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead>
+        <tbody><tr><td></td><td></td><td><span class="cal__d">1</span></td><td><span class="cal__d">2</span></td><td><span class="cal__d">3</span></td><td><span class="cal__d">4</span></td><td class=is-short><span class="cal__d">5</span><span class=cal__n>3시까지</span></td></tr><tr><td class=is-off><span class="cal__d">6</span><span class=cal__n>휴진</span></td><td><span class="cal__d">7</span></td><td><span class="cal__d">8</span></td><td><span class="cal__d">9</span></td><td><span class="cal__d">10</span></td><td><span class="cal__d">11</span></td><td class=is-short><span class="cal__d">12</span><span class=cal__n>3시까지</span></td></tr><tr><td class=is-off><span class="cal__d">13</span><span class=cal__n>휴진</span></td><td><span class="cal__d">14</span></td><td><span class="cal__d">15</span></td><td><span class="cal__d">16</span></td><td><span class="cal__d">17</span></td><td><span class="cal__d">18</span></td><td class=is-short><span class="cal__d">19</span><span class=cal__n>3시까지</span></td></tr><tr><td class=is-off><span class="cal__d">20</span><span class=cal__n>휴진</span></td><td><span class="cal__d">21</span></td><td><span class="cal__d">22</span></td><td><span class="cal__d">23</span></td><td><span class="cal__d">24</span></td><td class=is-off><span class="cal__d">25</span><span class=cal__n>휴진</span></td><td class=is-short><span class="cal__d">26</span><span class=cal__n>3시까지</span></td></tr><tr><td class=is-off><span class="cal__d">27</span><span class=cal__n>휴진</span></td><td><span class="cal__d">28</span></td><td><span class="cal__d">29</span></td><td><span class="cal__d">30</span></td><td class=is-short><span class="cal__d">31</span><span class=cal__n>3시까지</span></td><td></td><td></td></tr></tbody></table>
+      <p class="t-caption">표시가 없는 날은 오전 10시부터 오후 8시까지 진료합니다. 25일은 성탄절 휴진입니다.</p>
+    </div>
+    <div class="stack">
+      <h2 class="t-h2">공지와 진료 노트</h2>
+      <ul class="posts"><li><a class="post" href="index.html#visit"><span class="post__date">11.14</span><span class="post__kind">공지</span><span class="post__title">12월 진료 일정: 25일 휴진, 31일은 오후 3시까지</span></a></li><li><a class="post" href="insomnia.html#diary"><span class="post__date">11.11</span><span class="post__kind">진료 노트</span><span class="post__title">교대 근무자의 수면 리듬을 되돌린 8주</span></a></li><li><a class="post" href="doctor.html#schedule"><span class="post__date">11.05</span><span class="post__kind">공지</span><span class="post__title">토요일 첫 진료를 한 분 더 받습니다</span></a></li><li><a class="post" href="care.html#programs"><span class="post__date">10.30</span><span class="post__kind">진료 노트</span><span class="post__title">수험생의 긴장성 두통, 6주 동안 한 일</span></a></li><li><a class="post" href="insomnia.html#selfcheck"><span class="post__date">10.18</span><span class="post__kind">공지</span><span class="post__title">수면 자가점검 문항을 여섯 개로 줄였습니다</span></a></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="visit" data-layer="Visit">
+  <div class="container split split--even">
+    <div class="stack">
+      <h2 class="t-h2">오시는 길</h2>
+      <p>서울 마포구 연남동, 경의선숲길 옆 3층</p>
+      <dl class="ways">
+        <div><dt>지하철</dt><dd>홍대입구역 3번 출구에서 숲길을 따라 걸어서 6분</dd></div>
+        <div><dt>주차</dt><dd>건물 뒤 주차장 네 자리, 진료받는 동안 2시간 무료</dd></div>
+        <div><dt>건물</dt><dd>1층 꽃집 옆 계단으로 3층. 승강기는 건물 왼쪽에 있습니다</dd></div>
+      </dl>
+      <table class="hours"><caption class="t-label">진료 시간</caption>
+        <tr><th scope="row">평일</th><td>오전 10시 ~ 오후 8시</td></tr><tr><th scope="row">점심</th><td>오후 1시 ~ 2시</td></tr><tr><th scope="row">토요일</th><td>오전 10시 ~ 오후 3시 (점심 없이 진료)</td></tr>
+        <tr class="is-off"><th scope="row">일요일, 공휴일</th><td>쉽니다</td></tr>
+      </table>
+      <div class="row"><a class="btn btn--primary" href="care.html#reserve">진료 예약</a></div>
+    </div>
+    <div class="map" role="img" aria-label="온밤한의원 약도. 홍대입구역 3번 출구에서 경의선숲길을 따라 북쪽으로 걸으면 왼쪽에 있습니다.">
+      <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="460" fill="var(--bg-tint)"/>
+        <path d="M-10 368 L610 288" stroke="var(--color-white)" stroke-width="34"/><path d="M180 -10 L256 470" stroke="var(--color-white)" stroke-width="20"/>
+        <path d="M430 -10 L388 470" stroke="var(--color-white)" stroke-width="12"/><path d="M-10 132 L610 100" stroke="var(--color-white)" stroke-width="12"/>
+        <path d="M-10 236 L610 200" stroke="var(--color-white)" stroke-width="8"/>
+        <path d="M300 470 C 322 330, 332 200, 352 -10" stroke="var(--color-green-700)" stroke-width="18" opacity=".22" fill="none"/>
+        <text x="342" y="56" font-size="14" fill="var(--text-secondary)" font-family="Noto Sans KR">경의선숲길</text>
+        <text x="96" y="356" font-size="13" fill="var(--text-secondary)" font-family="Noto Sans KR">양화로</text>
+        <circle cx="240" cy="338" r="16" fill="var(--color-white)" stroke="var(--action-primary)" stroke-width="3"/><text x="235" y="343" font-size="14" font-weight="700" fill="var(--action-primary)" font-family="Noto Sans KR">3</text>
+        <text x="126" y="398" font-size="14" fill="var(--text-secondary)" font-family="Noto Sans KR">홍대입구역 3번 출구</text>
+        <path d="M250 324 L296 318 C 306 270, 308 220, 312 186" stroke="var(--action-primary)" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+        <text x="322" y="268" font-size="13" fill="var(--action-primary)" font-family="Noto Sans KR">걸어서 6분</text>
+        <circle cx="312" cy="176" r="11" fill="var(--accent-mark)" stroke="var(--bg-inverse)" stroke-width="3"/>
+        <rect x="168" y="158" width="122" height="36" rx="4" fill="var(--bg-inverse)"/><text x="182" y="181" font-size="15" font-weight="700" fill="#fff" font-family="Noto Sans KR">온밤한의원 3층</text>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer on-dark" data-layer="Footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="logo" href="index.html"><svg class="logo__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--action-primary)"/><path d="M15.5 5.2a7 7 0 1 0 3.3 9.6 5.6 5.6 0 0 1-3.3-9.6z" fill="var(--accent-mark)"/></svg>온밤한의원</a>
+      <p>잠과 두통을 보는 한의원</p>
+    </div>
+    <div>
+      <h2 class="footer__h">진료 시간</h2>
+      <p>평일 오전 10시 ~ 오후 8시<br>토요일 오전 10시 ~ 오후 3시<br>일요일과 공휴일은 쉽니다</p>
+    </div>
+    <div>
+      <h2 class="footer__h">오시는 길</h2>
+      <p>서울 마포구 연남동, 경의선숲길 옆 3층<br>홍대입구역 3번 출구에서 걸어서 6분</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href="doctor.html">의료진 소개</a></li><li><a href="insomnia.html">불면증</a></li><li><a href="check.html">4단계 검진</a></li>
+      <li><a href="care.html">치료 프로그램</a></li><li><a href="care.html#fee">비급여 진료비</a></li><li><a href="system.html">디자인 시스템</a></li>
+    </ul>
+  </div>
+  <div class="container"><div class="footer__bottom"><p>온밤한의원 | 대표원장 서윤재</p><p>이용약관 | 개인정보처리방침</p></div></div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

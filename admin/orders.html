@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>주문 관리 | 차곡 주문·재고 관리</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="page" id="main">
+      <div class="page-h">
+        <div>
+          <h1>주문 관리</h1>
+          <p class="sub tn" id="sub"></p>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn" id="exportBtn"></button>
+          <button type="button" class="btn btn-primary" id="newBtn"></button>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="주문 목록">
+        <div class="tabs" role="tablist" aria-label="주문 상태" id="tabs"></div>
+        <div class="toolbar">
+          <div class="search"><label class="sr" for="q">주문 검색</label><span id="qIcon"></span>
+            <input class="inp" id="q" type="search" data-slash placeholder="주문번호, 거래처, 품목, SKU" autocomplete="off"></div>
+          <label class="sr" for="fDue">출고 예정일</label>
+          <select class="sel" id="fDue">
+            <option value="">출고 예정일 전체</option><option value="today">오늘 출고</option><option value="tomorrow">내일 출고</option><option value="late">예정일 지남(지연)</option>
+          </select>
+          <label class="sr" for="fMethod">출고 방법</label>
+          <select class="sel" id="fMethod"><option value="">출고 방법 전체</option><option>택배</option><option>화물</option><option>직배송</option><option>방문 수령</option></select>
+          <button type="button" class="btn btn-quiet" id="resetBtn" hidden>조건 초기화</button>
+        </div>
+        <div class="bulk" id="bulk" hidden role="region" aria-label="선택한 주문 일괄 작업">
+          <span><b id="bulkN"></b>건 선택</span><span class="sum" id="bulkSum"></span>
+          <button type="button" class="btn" data-act="pick">피킹 지시</button>
+          <button type="button" class="btn" data-act="ship">출고 완료 처리</button>
+          <label class="sr" for="bulkStatus">상태 변경</label>
+          <select class="sel" id="bulkStatus"><option value="">상태 변경</option><option>주문 접수</option><option>피킹 중</option><option>출고 대기</option><option>취소</option></select>
+          <button type="button" class="btn" data-act="csv">선택 내려받기</button>
+          <button type="button" class="btn x" data-act="clear">선택 해제</button>
+        </div>
+        <div class="tbl-wrap" id="panel" role="tabpanel" tabindex="-1">
+          <table class="tbl cards" id="tbl">
+            <thead><tr>
+              <th scope="col" class="chk"><input type="checkbox" class="check" id="all" aria-label="이 페이지 주문 모두 선택"></th>
+              <th scope="col" data-k="created" aria-sort="descending"><button type="button" class="sortb">주문번호</button></th>
+              <th scope="col">주문일시</th>
+              <th scope="col" data-k="cust"><button type="button" class="sortb">거래처</button></th>
+              <th scope="col">품목</th>
+              <th scope="col" class="r" data-k="qty"><button type="button" class="sortb">수량(박스)</button></th>
+              <th scope="col" class="r" data-k="amount"><button type="button" class="sortb">금액(원)</button></th>
+              <th scope="col">출고 방법</th>
+              <th scope="col" data-k="due"><button type="button" class="sortb">출고 예정일</button></th>
+              <th scope="col" data-k="status"><button type="button" class="sortb">상태</button></th>
+              <th scope="col">담당</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+            <tfoot id="foot"></tfoot>
+          </table>
+          <div class="empty" id="empty" hidden><b>조건에 맞는 주문이 없습니다</b>검색어나 상태, 출고 예정일 조건을 바꿔 보세요.<br><button type="button" class="btn" id="emptyReset">조건 초기화</button></div>
+        </div>
+        <div class="pager">
+          <span class="info" id="info" aria-live="polite"></span>
+          <label class="sr" for="size">페이지당 행 수</label>
+          <select class="sel" id="size" style="height:28px"><option value="20">20개씩</option><option value="50">50개씩</option><option value="100">100개씩</option></select>
+          <nav class="pages" id="pages" aria-label="페이지"></nav>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" hidden>
+  <h2 id="dlgT">주문 등록</h2>
+  <form id="newForm" novalidate>
+    <div class="body">
+      <div class="form" style="margin-top:10px">
+        <div class="field"><label for="nCust">거래처<span class="req" aria-hidden="true">*</span></label>
+          <select class="sel" id="nCust" aria-describedby="nCustErr" autofocus><option value="">거래처를 선택하세요</option></select><p class="err" id="nCustErr" hidden></p></div>
+        <div class="field"><label for="nItem">품목<span class="req" aria-hidden="true">*</span></label>
+          <select class="sel" id="nItem" aria-describedby="nItemErr"><option value="">품목을 선택하세요</option></select><p class="err" id="nItemErr" hidden></p></div>
+        <div class="two">
+          <div class="field"><label for="nQty">수량 (박스)<span class="req" aria-hidden="true">*</span></label>
+            <input class="inp tn" id="nQty" inputmode="numeric" autocomplete="off" aria-describedby="nQtyErr"><p class="err" id="nQtyErr" hidden></p></div>
+          <div class="field"><label for="nMethod">출고 방법</label>
+            <select class="sel" id="nMethod"><option>택배</option><option>화물</option><option>직배송</option><option>방문 수령</option></select></div>
+        </div>
+        <div class="field"><label for="nDue">출고 예정일<span class="req" aria-hidden="true">*</span></label>
+          <input class="inp tn" type="date" id="nDue" min="2026-11-16" aria-describedby="nDueErr" style="width:170px"><p class="err" id="nDueErr" hidden></p></div>
+        <p class="preview" id="nPreview" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="foot"><button type="button" class="btn" id="nCancel">취소</button><button type="submit" class="btn btn-primary">주문 등록</button></div>
+  </form>
+</div>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>
