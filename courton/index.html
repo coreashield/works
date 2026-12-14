@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코트온 CourtOn — 코트 예약·결제·호스트 정산 시연</title>
+<meta name="description" content="테니스·파델·풋살 코트를 시간 단위로 예약하고, 호스트 정산까지 이어지는 흐름을 직접 눌러 볼 수 있는 시연본입니다. 가상의 브랜드이고 데이터는 예시입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="demo-strip">
+  <div class="wrap demo-strip__in">
+    <p>직접 기획·구현한 라이브 시연본입니다. 가상의 브랜드이고 데이터는 예시입니다.</p>
+    <a href="../index.html">포트폴리오로 돌아가기</a>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main" aria-label="코트온 CourtOn 처음으로">
+      <svg class="brand__mark" viewBox="0 0 40 28" width="40" height="28" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="26" fill="#2F5D46" stroke="#1E2622" stroke-width="2"/>
+        <path d="M20 1v26M8 7h24M8 21h24M8 7v14M32 7v14M8 14h24" fill="none" stroke="#FBFAF6" stroke-width="1.6"/>
+      </svg>
+      <span class="brand__name">코트온</span>
+      <span class="brand__en">CourtOn</span>
+    </a>
+    <div class="modes" role="tablist" aria-label="화면 전환">
+      <button type="button" role="tab" id="tab-user" aria-controls="panel-user" aria-selected="true" class="modes__tab">이용자 예약 화면</button>
+      <button type="button" role="tab" id="tab-host" aria-controls="panel-host" aria-selected="false" tabindex="-1" class="modes__tab">호스트 정산 관리자</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 이용자 예약 화면 ================= -->
+<section id="panel-user" role="tabpanel" aria-labelledby="tab-user">
+
+  <div class="hero">
+    <img class="hero__img" src="img/hero-court.jpg" width="1600" height="900" alt="콘크리트 벽과 목재 루버 천장 아래 초록색 테니스 코트가 놓인 실내 코트장">
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <h1>칠 수 있는 시간만<br>먼저 보여드립니다</h1>
+        <p>테니스·파델·풋살 코트를 시간 단위로 고르고, 장비 대여와 결제까지 한 화면에서 끝냅니다.</p>
+      </div>
+
+      <form class="finder" id="finder" aria-label="코트 찾기">
+        <div class="finder__cell finder__cell--sport" role="group" aria-labelledby="sportLabel">
+          <span class="finder__label" id="sportLabel">종목</span>
+          <div class="seg" id="sportSeg">
+            <button type="button" data-sport="all" aria-pressed="true">전체</button>
+            <button type="button" data-sport="tennis" aria-pressed="false">테니스</button>
+            <button type="button" data-sport="padel" aria-pressed="false">파델</button>
+            <button type="button" data-sport="futsal" aria-pressed="false">풋살</button>
+          </div>
+        </div>
+        <div class="finder__cell">
+          <label for="regionSel">지역</label>
+          <select id="regionSel"></select>
+        </div>
+        <div class="finder__cell">
+          <label for="dateSel">날짜</label>
+          <select id="dateSel"></select>
+        </div>
+        <div class="finder__cell finder__cell--go">
+          <button type="submit" class="btn btn--ink" id="finderGo">시설 <span id="finderCount" class="num">8</span>곳 보기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="booking" id="booking">
+    <div class="wrap booking__in">
+
+      <div class="venues">
+        <div class="venues__head">
+          <h2>시설</h2>
+          <p id="venueCount" class="muted"></p>
+        </div>
+        <div class="venues__list" id="venueList" role="group" aria-label="시설 목록"></div>
+      </div>
+
+      <div class="detail" id="detail" tabindex="-1">
+        <div id="detailEmpty" class="detail__empty" hidden>
+          <h2>조건에 맞는 시설이 없습니다</h2>
+          <p>종목이나 지역을 바꾸면 다른 시설이 나옵니다.</p>
+          <button type="button" class="btn btn--line" id="resetFilters">조건 지우기</button>
+        </div>
+
+        <div id="detailBody">
+          <div class="vhead">
+            <div class="vhead__media" id="vMedia"></div>
+            <div class="vhead__info">
+              <h2 id="vName"></h2>
+              <ul class="tags" id="vTags"></ul>
+              <p id="vDesc" class="vhead__desc"></p>
+              <p class="vhead__price"><strong id="vPrice" class="num"></strong><span>원 / 시간</span></p>
+            </div>
+          </div>
+
+          <div class="board">
+            <div class="board__head">
+              <h3>시간 고르기</h3>
+              <div class="days" id="dayChips" role="group" aria-label="날짜"></div>
+            </div>
+
+            <div class="court" id="court">
+              <div class="court__parts" aria-hidden="true"><span>오전</span><span>오후</span><span>저녁</span></div>
+              <div class="court__strip" id="slotGrid" role="group" aria-label="시간대"></div>
+            </div>
+
+            <div class="board__foot">
+              <ul class="legend" aria-label="표시 안내">
+                <li><i class="lg lg--open"></i>예약 가능</li>
+                <li><i class="lg lg--sel"></i>선택</li>
+                <li><i class="lg lg--closed"></i>마감</li>
+                <li><i class="lg lg--mine"></i>예약 완료</li>
+              </ul>
+              <p id="slotHint" class="hint" role="status" aria-live="polite">이어진 시간은 여러 칸을 함께 고를 수 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="checkout">
+            <div class="equip">
+              <h3>장비 대여 <span class="muted">선택 사항 · 1회 이용 기준</span></h3>
+              <ul id="equipList" class="equip__list"></ul>
+            </div>
+            <div class="summary" aria-labelledby="sumTitle">
+              <h3 id="sumTitle">예약 내용</h3>
+              <p id="sumWhen" class="summary__when"></p>
+              <dl class="lines">
+                <div><dt id="sumCourtLabel">코트 이용료</dt><dd><span id="sumCourt" class="num">0</span>원</dd></div>
+                <div><dt>장비 대여</dt><dd><span id="sumEquip" class="num">0</span>원</dd></div>
+                <div class="lines__total"><dt>합계</dt><dd><span id="sumTotal" class="num" data-value="0">0</span>원</dd></div>
+              </dl>
+              <button type="button" class="btn btn--timber btn--big" id="confirmBtn" disabled>예약 확정</button>
+              <p class="fine">이용 24시간 전까지는 수수료 없이 취소됩니다. 시연본이라 실제 결제는 일어나지 않습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="how">
+    <div class="wrap how__in">
+      <h2>예약이 끝나면 호스트 쪽에서는</h2>
+      <div class="how__grid">
+        <p><strong>예약이 바로 잡힙니다</strong>확정한 시간은 시간표에서 닫히고, 호스트 화면의 새 예약 목록 맨 위에 올라갑니다.</p>
+        <p><strong>정산액이 함께 바뀝니다</strong>결제액에서 수수료 8%를 뺀 금액이 이번 달 정산 예정액에 더해집니다.</p>
+        <p><strong>정산서로 내려받습니다</strong>표에 보이는 내역 그대로 CSV 파일로 받아 엑셀에서 엽니다.</p>
+      </div>
+      <button type="button" class="btn btn--line" data-go="host">호스트 정산 관리자 열기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 호스트 정산 관리자 ================= -->
+<section id="panel-host" role="tabpanel" aria-labelledby="tab-host" hidden>
+
+  <div class="hbanner">
+    <img class="hbanner__img" src="img/futsal-rooftop.jpg" width="1400" height="934" alt="해 질 무렵 조명이 켜진 서울 도심 옥상 풋살 코트">
+    <div class="wrap hbanner__in">
+      <h1>호스트 정산 관리자</h1>
+      <p>시설 8곳 운영 계정 (예시) · <span id="hostToday"></span> 기준</p>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="wrap kpis__in">
+      <div class="kpi">
+        <h2>오늘 예약 건수</h2>
+        <p class="kpi__v"><span id="kpiToday" class="num">0</span><small>건</small></p>
+        <p class="kpi__s" id="kpiTodaySub"></p>
+      </div>
+      <div class="kpi">
+        <h2>이번 달 정산 예정액</h2>
+        <p class="kpi__v"><span id="kpiPayout" class="num">0</span><small>원</small></p>
+        <p class="kpi__s" id="kpiPayoutSub"></p>
+      </div>
+      <div class="kpi">
+        <h2>평균 가동률</h2>
+        <p class="kpi__v"><span id="kpiUtil" class="num">0</span><small>%</small></p>
+        <p class="kpi__s">오늘부터 7일, 전체 시설 평균</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hmain">
+    <div class="wrap hmain__in">
+      <div class="chartbox">
+        <div class="boxhead">
+          <h2>코트별 가동률</h2>
+          <p class="muted">오늘부터 7일 · 운영 시간 07:00–22:00 가운데 예약된 비율</p>
+        </div>
+        <div id="chart" class="chart"></div>
+        <ul class="legend legend--chart">
+          <li><i class="lg lg--bar"></i>기존 예약</li>
+          <li><i class="lg lg--sel"></i>이 화면에서 새로 들어온 예약</li>
+        </ul>
+      </div>
+
+      <div class="fresh">
+        <div class="boxhead">
+          <h2>방금 들어온 예약</h2>
+          <p class="muted" id="freshCount"></p>
+        </div>
+        <ol id="freshList" class="fresh__list"></ol>
+        <div id="freshEmpty" class="fresh__empty">
+          <p>아직 새 예약이 없습니다. 이용자 예약 화면에서 예약을 확정하면 여기에 바로 올라옵니다.</p>
+          <button type="button" class="btn btn--line" data-go="user">이용자 화면에서 예약해 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="settle">
+    <div class="wrap">
+      <div class="settle__head">
+        <div>
+          <h2>최근 정산 내역</h2>
+          <p class="muted">주 단위로 마감해 그다음 수요일에 지급합니다. 수수료는 결제액의 8%입니다.</p>
+        </div>
+        <button type="button" class="btn btn--timber" id="csvBtn">정산서 CSV 내려받기</button>
+      </div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="최근 정산 내역 표">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th scope="col">번호</th>
+              <th scope="col">정산 기간 · 이용일</th>
+              <th scope="col">시설</th>
+              <th scope="col" class="r">예약</th>
+              <th scope="col" class="r">결제액</th>
+              <th scope="col" class="r">수수료</th>
+              <th scope="col" class="r">정산액</th>
+              <th scope="col">지급일</th>
+              <th scope="col">상태</th>
+            </tr>
+          </thead>
+          <tbody id="settleBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p class="foot__brand">코트온 CourtOn</p>
+      <p>직접 기획·구현한 라이브 시연본입니다. 가상의 브랜드이고 데이터는 예시입니다.</p>
+      <p>시설 이름, 요금, 예약·정산 숫자는 모두 화면을 보여드리려고 만든 값입니다.</p>
+    </div>
+    <div class="foot__side">
+      <p>기획·디자인·개발 굿딜픽</p>
+      <a href="../index.html">포트폴리오로 돌아가기</a>
+    </div>
+  </div>
+</footer>
+
+<!-- 예약 확인 창 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__back" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1" id="modalBox">
+    <button type="button" class="modal__x" data-close aria-label="닫기">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+    </button>
+
+    <div id="mStepReview">
+      <h2 id="mTitle">예약 내용을 확인해 주세요</h2>
+      <p class="modal__no">예약번호 <strong id="mNo" class="num"></strong></p>
+      <dl class="lines lines--modal">
+        <div><dt>시설</dt><dd id="mVenue"></dd></div>
+        <div><dt>이용 시간</dt><dd id="mWhen"></dd></div>
+        <div><dt id="mCourtLabel">코트 이용료</dt><dd><span id="mCourt" class="num"></span>원</dd></div>
+        <div id="mEquipRow"><dt>장비 대여<span id="mEquipNames"></span></dt><dd><span id="mEquip" class="num"></span>원</dd></div>
+        <div class="lines__total"><dt>결제 금액</dt><dd><span id="mTotal" class="num"></span>원</dd></div>
+      </dl>
+      <fieldset class="pay">
+        <legend>결제 수단</legend>
+        <div class="pay__opts">
+          <label><input type="radio" name="pay" value="카드" checked><span>카드</span></label>
+          <label><input type="radio" name="pay" value="간편결제"><span>간편결제</span></label>
+          <label><input type="radio" name="pay" value="계좌이체"><span>계좌이체</span></label>
+        </div>
+      </fieldset>
+      <div class="modal__btns">
+        <button type="button" class="btn btn--line" data-close>돌아가기</button>
+        <button type="button" class="btn btn--timber" id="mConfirm">결제하고 확정</button>
+      </div>
+    </div>
+
+    <div id="mStepDone" hidden>
+      <svg class="modal__ok" viewBox="0 0 56 40" width="56" height="40" aria-hidden="true">
+        <rect x="1" y="1" width="54" height="38" fill="#2F5D46" stroke="#1E2622" stroke-width="2"/>
+        <path d="M17 20l8 8 15-16" fill="none" stroke="#FBFAF6" stroke-width="4"/>
+      </svg>
+      <h2 id="mDoneTitle">예약이 확정되었습니다</h2>
+      <p class="modal__no">예약번호 <strong id="mNo2" class="num"></strong></p>
+      <p id="mDoneText" class="modal__text"></p>
+      <div class="modal__btns">
+        <button type="button" class="btn btn--line" data-close>닫기</button>
+        <button type="button" class="btn btn--ink" id="mGoHost">호스트 화면에서 확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

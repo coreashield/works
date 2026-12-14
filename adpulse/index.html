@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>애드펄스 BI — 법인 통합 광고 성과·자금 현황 (시연본)</title>
+<meta name="description" content="여러 법인의 광고 채널 성과와 자금 흐름을 한 화면에서 보는 백오피스 시연본입니다. 가상의 서비스이며 수치는 예시입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1622'/%3E%3Crect x='7' y='8' width='14' height='5' fill='%235FB8B0'/%3E%3Crect x='11' y='14' width='14' height='5' fill='%233D63DD'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23B9B2A3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#sec-kpi">본문으로 건너뛰기</a>
+
+<div class="app">
+  <aside class="rail">
+    <a class="rail-brand" href="#top" aria-label="애드펄스 BI 맨 위로">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="6" width="16" height="6" fill="#5FB8B0"/>
+        <rect x="10" y="13" width="18" height="6" fill="#3D63DD"/>
+        <rect x="4" y="20" width="22" height="5" fill="#B9B2A3"/>
+      </svg>
+      <span>AdPulse</span>
+    </a>
+    <nav class="rail-nav" aria-label="화면 이동">
+      <a href="#sec-kpi" data-spy="sec-kpi">요약 지표</a>
+      <a href="#sec-charts" data-spy="sec-charts">채널 · 추이</a>
+      <a href="#sec-ai" data-spy="sec-ai">이상치 · 액션</a>
+      <a href="#sec-table" data-spy="sec-table">캠페인</a>
+      <a href="#sec-cash" data-spy="sec-cash">자금 현황</a>
+    </nav>
+    <div class="rail-foot">
+      <p>직접 기획·구현한 라이브 시연본입니다. 가상의 서비스이고 수치는 예시입니다.</p>
+      <a href="../index.html">포트폴리오로 돌아가기</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="banner" id="top">
+      <img class="banner-img" src="img/hero-prism.jpg" alt="" width="1600" height="900">
+      <div class="banner-inner">
+        <div class="banner-head">
+          <div class="banner-title">
+            <h1>애드펄스 BI</h1>
+            <p>온결그룹 4개 법인의 광고 성과와 자금 흐름을 한 화면에서 봅니다</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnReport">고객사 보고서 요약</button>
+        </div>
+        <div class="controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lblEntity">법인</span>
+            <div class="seg" role="group" aria-labelledby="lblEntity" id="segEntity"></div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lblPeriod">기간</span>
+            <div class="seg" role="group" aria-labelledby="lblPeriod" id="segPeriod"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="work">
+      <section class="slab" id="sec-kpi" aria-label="핵심 지표">
+        <div class="slab-cells" id="kpis"></div>
+        <div class="slab-foot" id="slabFoot" aria-live="polite"></div>
+      </section>
+
+      <div class="grid2" id="sec-charts">
+        <section class="panel" aria-labelledby="hChannel">
+          <div class="panel-head">
+            <h2 id="hChannel">채널별 광고비 · 매출</h2>
+            <p class="panel-note" id="channelNote"></p>
+          </div>
+          <div class="chart" id="channelChart"></div>
+        </section>
+        <section class="panel" aria-labelledby="hTrend">
+          <div class="panel-head">
+            <h2 id="hTrend">일별 추이</h2>
+            <ul class="legend" aria-hidden="true">
+              <li><i class="lg-line lg-rev"></i>매출</li>
+              <li><i class="lg-line lg-spend"></i>광고비</li>
+              <li class="lg-sim-item" id="lgSim" hidden><i class="lg-line lg-base"></i>적용 전 매출</li>
+            </ul>
+          </div>
+          <p class="readout" id="trendReadout"></p>
+          <div class="chart" id="trendChart"></div>
+        </section>
+      </div>
+
+      <section class="panel" id="sec-ai" aria-labelledby="hAi">
+        <div class="panel-head">
+          <h2 id="hAi">AI 이상치 · 권장 액션</h2>
+          <p class="panel-note">선택한 법인·기간의 캠페인 데이터를 전기와 비교해 찾습니다. 시연본에서는 규칙 기반으로 탐지하며, 옮긴 예산은 대상 캠페인 효율의 85%로 보수적으로 계산합니다.</p>
+        </div>
+        <div class="findings" id="findings"></div>
+      </section>
+
+      <section class="panel" id="sec-table" aria-labelledby="hTable">
+        <div class="panel-head panel-head-row">
+          <div>
+            <h2 id="hTable">캠페인별 성과</h2>
+            <p class="panel-note" id="tableNote"></p>
+          </div>
+          <div class="chips" role="group" aria-label="채널로 거르기" id="chips"></div>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="hTable">
+          <table class="tbl" id="campTable">
+            <thead></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="sec-cash" aria-labelledby="hCash">
+        <div class="panel-head">
+          <h2 id="hCash">법인별 자금 현황</h2>
+          <p class="panel-note" id="cashNote"></p>
+        </div>
+        <div class="table-wrap table-wrap-free" tabindex="0" role="region" aria-labelledby="hCash">
+          <table class="tbl tbl-cash" id="cashTable">
+            <thead></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p>직접 기획·구현한 라이브 시연본입니다. 가상의 서비스이고 수치는 예시입니다.</p>
+        <a href="../index.html">포트폴리오로 돌아가기</a>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1" id="modalCard">
+    <div class="modal-head">
+      <div>
+        <h2 id="mTitle">고객사 보고서 요약</h2>
+        <p class="modal-sub" id="mSub"></p>
+      </div>
+      <button type="button" class="btn-close" id="btnClose" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-foot">
+      <p class="modal-status" id="mStatus" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnClose2">닫기</button>
+        <button type="button" class="btn btn-primary" id="btnCsv">CSV 내려받기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

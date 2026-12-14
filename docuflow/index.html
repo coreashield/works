@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도큐플로우 AI — 견적서·세금계산서·발주 엑셀 데이터 추출 시연</title>
+<meta name="description" content="견적서, 세금계산서, 발주 엑셀에서 거래처·품목·금액을 뽑아 사람이 확인하고 CSV로 내려받는 흐름을 보여 주는 라이브 시연본입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/docuflow.css">
+</head>
+<body>
+<a class="skip" href="#work">작업 화면으로 건너뛰기</a>
+
+<header class="band">
+  <div class="band-art" aria-hidden="true"><img src="img/hero-prism.jpg" alt="" width="1600" height="900"></div>
+  <div class="band-in">
+    <div class="band-copy">
+      <h1>도큐플로우 AI <span class="en">DocuFlow AI</span></h1>
+      <p class="lead">견적서·세금계산서·발주 엑셀에서 거래처와 품목, 금액을 표로 뽑아 주고, 사람이 원본과 맞춰 본 뒤 내려받는 도구입니다.</p>
+      <p class="note">이 화면은 시연본이라 실제 AI 호출은 없습니다. 아래 샘플 3종은 추출 결과를 미리 준비해 두었습니다.</p>
+    </div>
+    <div class="samples" id="samples" role="group" aria-label="샘플 문서 고르기">
+      <button type="button" class="sample" data-i="0" aria-pressed="false">
+        <span class="s-no">1</span>
+        <span class="s-body"><span class="s-title">거래명세서 스캔 이미지</span><span class="s-meta">JPG · 1쪽 · 얼룩 있는 스캔본</span></span>
+      </button>
+      <button type="button" class="sample" data-i="1" aria-pressed="false">
+        <span class="s-no">2</span>
+        <span class="s-body"><span class="s-title">세금계산서 PDF</span><span class="s-meta">PDF · 1쪽 · 전자세금계산서</span></span>
+      </button>
+      <button type="button" class="sample" data-i="2" aria-pressed="false">
+        <span class="s-no">3</span>
+        <span class="s-body"><span class="s-title">다중 시트 발주 엑셀</span><span class="s-meta">XLSX · 시트 3개를 한 표로</span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="work" class="work" tabindex="-1">
+  <div class="split" id="split">
+    <div class="desk-col">
+      <section class="desk" aria-label="원본 문서 미리보기">
+        <div class="desk-head">
+          <h2>원본 문서</h2>
+          <span class="file" id="fileName"></span>
+        </div>
+        <div class="stage" id="stage"></div>
+        <p class="desk-tip" id="deskTip"></p>
+      </section>
+    </div>
+    <section class="result" id="result" aria-label="추출 결과" aria-live="polite"></section>
+    <svg class="link" id="linkSvg" aria-hidden="true" focusable="false">
+      <path id="linkPath" d=""></path>
+      <rect id="linkA" width="6" height="6"></rect>
+      <rect id="linkB" width="6" height="6"></rect>
+    </svg>
+  </div>
+
+  <div class="loupe" id="loupe" aria-hidden="true" hidden>
+    <span class="loupe-l" id="loupeLabel"></span>
+    <div class="loupe-v is-read" id="loupeView"></div>
+  </div>
+
+  <div class="rail" id="rail">
+    <div class="rail-check">
+      <span class="pill" id="pill">대기</span>
+      <span class="rail-nums" id="railNums"></span>
+    </div>
+    <p class="rail-msg" id="railMsg" role="status">샘플 문서를 고르면 합계 검증이 시작됩니다.</p>
+    <div class="rail-btns">
+      <button type="button" class="btn ghost" id="btnReset" disabled>처음 상태로</button>
+      <button type="button" class="btn primary" id="btnDown" disabled>검증 완료 · 엑셀(CSV) 내려받기</button>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>직접 기획·구현한 라이브 시연본입니다. 샘플 문서 3종의 추출 결과를 미리 준비해 화면 흐름과 검증·계산·내려받기 동작을 보여 줍니다.</p>
+  <p class="foot-sub">문서에 나오는 상호와 사업자등록번호는 모두 지어낸 예시입니다. <a href="../index.html">포트폴리오로 돌아가기</a></p>
+</footer>
+
+<script src="js/docuflow.js"></script>
+</body>
+</html>

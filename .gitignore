@@ -1,0 +1,5 @@
+sales_kit/
+tools/
+thumbs/_tmp/
+__pycache__/
+*.pyc

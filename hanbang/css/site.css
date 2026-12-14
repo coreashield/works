@@ -92,14 +92,28 @@ table { border-collapse: collapse; }
 .on-dark .textlink { color: var(--text-inverse); }
 
 /* ---------- Hero ---------- */
-.hero { background: var(--bg-inverse); color: var(--text-inverse); }
+.hero {
+  position: relative;
+  background:
+    linear-gradient(108deg, rgba(16, 28, 40, 0.92) 0%, rgba(16, 28, 40, 0.74) 50%, rgba(16, 28, 40, 0.52) 100%),
+    url("../img/hero-night.jpg") center right / cover no-repeat;
+  color: var(--text-inverse);
+}
 .hero__inner { padding-block: var(--space-8) var(--space-8); display: grid; gap: var(--space-8); }
 .hero__copy { display: grid; gap: var(--space-5); align-content: center; }
 .hero__note { font-size: var(--caption-size); line-height: var(--caption-lh); color: var(--text-inverse-sub); }
-@media (min-width: 1024px) { .hero__inner { grid-template-columns: 5fr 6fr; gap: var(--space-9); padding-block: 88px 96px; align-items: center; } }
+@media (min-width: 1024px) { .hero__inner { grid-template-columns: 5fr 6fr; gap: var(--space-9); padding-block: 96px 104px; align-items: center; } }
 
 /* 밤 시간 눈금 (Night ruler): 탭을 고르면 그 유형의 하룻밤 곡선과 깨어 있는 시간대가 바뀝니다 */
-.ruler { display: grid; gap: var(--space-4); min-width: 0; }
+.ruler {
+  display: grid; gap: var(--space-4); min-width: 0;
+  background: rgba(15, 25, 36, 0.62);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.34);
+}
 .ruler__q { font-size: var(--label-size); line-height: 1.4; font-weight: 600; color: var(--text-inverse-sub); }
 .ruler__tabs { display: grid; gap: var(--space-2); }
 .ruler__tab { display: inline-flex; align-items: center; text-align: left; background: transparent; color: var(--text-inverse-sub); border: 1px solid var(--border-inverse); border-radius: var(--radius-control); padding: var(--space-3) var(--space-4); cursor: pointer; font-size: var(--label-size); line-height: 1.4; font-weight: 500; min-height: 48px; transition: background-color .15s, color .15s; }
