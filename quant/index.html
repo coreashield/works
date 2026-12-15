@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>트레이드플로우 — API 실시간 연동 자동매매 프로그램 (시연본)</title>
+<meta name="description" content="증권사·거래소 공식 API로 내가 정한 매매 규칙을 자동 실행하는 프로그램의 기능 시연 화면입니다. 수치는 샘플이며 투자 수익을 보장하지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F0E'/%3E%3Cpath d='M5 22 L12 15 L17 19 L27 8' fill='none' stroke='%237FD1B0' stroke-width='3'/%3E%3Ccircle cx='27' cy='8' r='3' fill='%23C9A45C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#kpis">본문으로 건너뛰기</a>
+
+<header class="status">
+  <div class="wrap status__in">
+    <a class="brand" href="#top" aria-label="트레이드플로우 맨 위로">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23 L11 15 L17 20 L28 8" fill="none" stroke="#7FD1B0" stroke-width="3"/><circle cx="28" cy="8" r="3.2" fill="#C9A45C"/></svg>
+      트레이드플로우
+    </a>
+    <div class="apis" role="group" aria-label="연동할 API">
+      <button type="button" data-api="kiwoom" aria-pressed="true">키움 Open API</button>
+      <button type="button" data-api="kis" aria-pressed="false">한국투자증권 KIS</button>
+      <button type="button" data-api="coin" aria-pressed="false">업비트 · 바이비트</button>
+    </div>
+    <span class="live" id="live" role="status"><i aria-hidden="true"></i><span id="liveText">실시간 시세·체결 연동 중</span></span>
+    <span class="clock" id="clock" aria-label="한국 시간">--:--:--</span>
+    <div class="status__actions">
+      <button type="button" class="btn" id="btnPause" aria-pressed="false">자동매매 일시정지</button>
+      <button type="button" class="btn btn--danger" id="btnLiquidate">비상 전량청산</button>
+    </div>
+  </div>
+</header>
+
+<div class="banner" id="top">
+  <img src="assets/hero.jpg" alt="" width="1344" height="756">
+  <div class="wrap banner__in">
+    <h1>내가 정한 매매 규칙을<br>공식 API로 그대로 실행합니다</h1>
+    <p>증권사·거래소 API와 실시간으로 연동해 시세를 받고, 익절·손절·분할매수 규칙대로 주문을 넣는 맞춤 자동매매 프로그램입니다. 아래 화면에서 전략을 직접 바꿔 보세요.</p>
+    <p class="notice">기능 시연용 샘플 화면 · 특정 종목 추천이나 투자 수익을 보장하지 않으며, 사용자가 직접 설정한 규칙을 공식 API로 자동 실행하는 소프트웨어 맞춤 제작 시연본입니다.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="kpis" aria-label="계좌 요약 (샘플)">
+    <div class="kpis">
+      <div class="kpi"><span>총 평가자산 (샘플 계좌)</span><strong id="kTotal">-</strong><em id="kTotalSub">시작 자금 3,000만원 기준</em></div>
+      <div class="kpi"><span>당일 평가손익</span><strong id="kDay">-</strong><em id="kDaySub">-</em></div>
+      <div class="kpi"><span>누적 수익률 (샘플 시뮬레이션)</span><strong id="kCum">-</strong><em>과거 성과나 미래 수익이 아닙니다</em></div>
+      <div class="kpi kpi--risk"><span>진행 중 전략 · 리스크</span><strong id="kStrategy">-</strong><em id="kRisk">-</em></div>
+    </div>
+  </section>
+
+  <section class="board" aria-label="수익률 추이와 전략 설정">
+    <div class="panel chart">
+      <div class="panel__head">
+        <h2>누적 수익률 추이</h2>
+        <small id="chartLabel">샘플 데이터 120거래일 시뮬레이션</small>
+      </div>
+      <svg id="chart" viewBox="0 0 720 400" role="img" aria-label="누적 수익률 곡선">
+        <defs>
+          <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7FD1B0" stop-opacity="0.28"/>
+            <stop offset="1" stop-color="#7FD1B0" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="grid" id="chartGrid"></g>
+        <g class="axis" id="chartAxis"></g>
+        <path class="area" id="chartArea" d=""/>
+        <line class="base" id="chartBase" x1="48" x2="712" y1="0" y2="0"></line>
+        <path class="curve" id="chartCurve" d=""/>
+      </svg>
+      <div class="stats">
+        <div class="stat"><span>누적 수익률</span><b id="sCum">-</b></div>
+        <div class="stat"><span>최대 낙폭 (MDD)</span><b id="sMdd">-</b></div>
+        <div class="stat"><span>승률</span><b id="sWin">-</b></div>
+        <div class="stat"><span>매매 횟수 · 손익비</span><b id="sTrades">-</b></div>
+      </div>
+      <p class="chart-note">같은 샘플 시세에 설정한 규칙을 적용해 계산한 예시입니다. 실제 계좌에서는 모의투자로 먼저 검증한 뒤 실계좌로 전환합니다.</p>
+    </div>
+
+    <form class="panel" id="strategy" aria-label="전략 직접 설정">
+      <div class="panel__head"><h2>전략 직접 설정</h2><small>바꾸고 적용을 누르세요</small></div>
+      <div class="presets" role="group" aria-label="전략 프리셋">
+        <button type="button" data-preset="cond" aria-pressed="true">키움 조건검색식 보조매도<small>조건식 편입 종목을 규칙대로 매도</small></button>
+        <button type="button" data-preset="gc" aria-pressed="false">이동평균 골든크로스<small>5일선이 20일선을 뚫으면 매수</small></button>
+        <button type="button" data-preset="rsi" aria-pressed="false">RSI 과매도 분할매수<small>RSI 30 아래에서 3번 나눠 매수</small></button>
+        <button type="button" data-preset="vb" aria-pressed="false">변동성 돌파 단타<small>전일 변동폭 돌파 시 매수, 장 마감 전 정리</small></button>
+      </div>
+      <div class="ctl"><label for="tp">익절률 <output id="tpOut" for="tp"></output></label><input type="range" id="tp" min="1.5" max="15" step="0.5"></div>
+      <div class="ctl"><label for="sl">손절률 <output id="slOut" for="sl"></output></label><input type="range" id="sl" min="1" max="10" step="0.5"></div>
+      <div class="ctl"><label for="tr">트레일링 스탑 <output id="trOut" for="tr"></output></label><input type="range" id="tr" min="0.5" max="5" step="0.5"></div>
+      <div class="ctl"><label for="wt">종목당 비중 <output id="wtOut" for="wt"></output></label><input type="range" id="wt" min="10" max="50" step="5"></div>
+      <div class="ctl">
+        <span class="lbl">운영 시간</span>
+        <div class="times">
+          <input type="time" id="tStart" min="09:00" max="15:15" value="09:00" aria-label="시작 시각">
+          <span aria-hidden="true">~</span>
+          <input type="time" id="tEnd" min="09:00" max="15:15" value="15:15" aria-label="종료 시각">
+        </div>
+      </div>
+      <div class="toggle"><span id="tgLabel">텔레그램 체결 알림</span><button type="button" class="switch" id="tg" role="switch" aria-checked="true" aria-labelledby="tgLabel"></button></div>
+      <button type="submit" class="btn btn--brass apply">전략 시뮬레이션 적용</button>
+      <p class="applied" id="applied" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="lower" aria-label="보유 종목과 체결 로그">
+    <div class="panel">
+      <div class="panel__head"><h2>보유 종목 실시간 손익</h2><small id="tableNote">샘플 시세 · 2.5초마다 갱신</small></div>
+      <div class="table-wrap" tabindex="0" aria-label="보유 종목 표 (가로로 밀어 보기)">
+        <table>
+          <thead><tr><th scope="col">종목</th><th scope="col">매입가</th><th scope="col">현재가</th><th scope="col">평가손익</th><th scope="col">수익률</th><th scope="col">자동 익절가</th><th scope="col">자동 손절가</th><th scope="col">상태</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel__head"><h2>실시간 체결 · 알림 로그</h2><small>최근 40건</small></div>
+      <ol class="log" id="log" aria-live="polite" aria-relevant="additions"></ol>
+    </div>
+  </section>
+
+  <section class="deliver" aria-label="납품 구성과 설명서">
+    <div class="panel">
+      <div class="panel__head"><h2>설치 · 사용 설명서 (그림 포함)</h2><small>납품 시 함께 드립니다</small></div>
+      <ol class="steps">
+        <li><div><b>API 발급</b><p>증권사·거래소에서 Open API 사용 신청과 키 발급. 화면마다 어디를 누르는지 그림으로 안내합니다.</p></div></li>
+        <li><div><b>전략 설정</b><p>익절·손절·비중·운영 시간을 설정 화면에서 바꿉니다. 코드를 몰라도 됩니다.</p></div></li>
+        <li><div><b>모의투자 검증</b><p>모의투자 계좌로 며칠 돌려 주문·체결·알림이 규칙대로 나가는지 확인합니다.</p></div></li>
+        <li><div><b>실계좌 전환</b><p>검증이 끝나면 설정 한 줄로 실계좌로 바꿉니다. 비상 전량청산 버튼은 언제든 쓸 수 있습니다.</p></div></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <div class="manual" aria-label="설명서 미리보기">
+        <h3>설명서 미리보기 · 3장 모의투자 검증</h3>
+        <figure>
+          <svg viewBox="0 0 320 120" width="100%" role="img" aria-label="설정 파일에서 모의투자 항목을 켜는 그림">
+            <rect x="1" y="1" width="318" height="118" rx="6" fill="#F7F5F0" stroke="#D8D2C4"/>
+            <rect x="14" y="16" width="120" height="10" rx="2" fill="#CFC8B8"/>
+            <rect x="14" y="40" width="210" height="22" rx="4" fill="#fff" stroke="#C9A45C" stroke-width="2"/>
+            <text x="24" y="55" font-size="11" fill="#24221E">모의투자 모드 : 켜짐</text>
+            <rect x="14" y="74" width="160" height="10" rx="2" fill="#E3DDD0"/>
+            <rect x="14" y="92" width="120" height="10" rx="2" fill="#E3DDD0"/>
+            <circle cx="244" cy="51" r="11" fill="#C9A45C"/><text x="240" y="55" font-size="11" fill="#1A1408" font-weight="700">1</text>
+          </svg>
+          <figcaption>그림 3-1. 설정 화면에서 '모의투자 모드'를 켭니다.</figcaption>
+        </figure>
+        <ol>
+          <li>모의투자 계좌번호가 화면 위에 보이는지 확인합니다.</li>
+          <li>장중에 프로그램을 켜고 체결 로그와 텔레그램 알림이 오는지 봅니다.</li>
+          <li>며칠 결과를 보고 익절·손절 값을 조정합니다.</li>
+        </ol>
+      </div>
+      <ul class="package" aria-label="납품 구성">
+        <li>설치 파일과 원본 소스코드 전체 전달</li>
+        <li>그림이 들어간 설치 · 사용 설명서</li>
+        <li>납품 후 30일 무상 오류 수정</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>기능 시연용 샘플 화면 · 특정 종목 추천이나 투자 수익을 보장하지 않으며, 사용자가 직접 설정한 규칙을 공식 API로 자동 실행하는 소프트웨어 맞춤 제작 시연본입니다. 화면의 시세·잔고·수익률은 모두 샘플 데이터이며 실제 계좌와 연결되어 있지 않습니다.</p>
+    <a href="../index.html">포트폴리오로 돌아가기</a>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">보유 종목을 모두 시장가로 청산할까요?</h2>
+    <p id="modalBody">시연 화면에서는 실제 주문이 나가지 않습니다. 실제 프로그램에서는 이 버튼 하나로 모든 보유 종목에 시장가 매도 주문을 넣고 자동매매를 멈춥니다.</p>
+    <div class="row">
+      <button type="button" class="btn" id="modalCancel">취소</button>
+      <button type="button" class="btn btn--danger" id="modalOk">전량청산 실행</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
